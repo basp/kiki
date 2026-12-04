@@ -1,2 +1,5 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kiki/Kiki.csproj" />
+  </Folder>
 </Solution>

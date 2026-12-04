@@ -57,7 +57,7 @@ internal sealed class Endpoint(AppDbContext db) :
             return DateTimeOffset.UtcNow;
         }
         
-        return null;
+        return item.CompletedAt;
     }
 
 private static bool JustUncompleted(

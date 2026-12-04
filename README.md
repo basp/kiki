@@ -96,3 +96,6 @@ The API has no authentication or explicit request validation. The model declares
 ## Historical reference
 
 The original project guidance referenced the [Todo-Backend JavaScript specification](https://github.com/TodoBackend/todo-backend-js-spec/blob/master/js/specs.js). Kiki does not currently implement that contract: it returns `id` and `priority` rather than `url` and `order`, does not accept `completed` on create, and does not configure CORS. Kiki's collection is at `/todos`; `priority` is not an alias for Todo-Backend's `order`. The old suite remains a reference if compatibility becomes a future goal.
+
+## Random
+* Maybe consider [typeid](https://github.com/jetify-com/typeid)?

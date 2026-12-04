@@ -1,79 +1,21 @@
-# Todo-Backend API: readable test specification
+# Kiki: current behavior and direction
 
-This document explains the behaviors checked by the
-[Todo-Backend JavaScript test suite](https://github.com/TodoBackend/todo-backend-js-spec/blob/master/js/specs.js)
-without requiring familiarity with Mocha or Chai.
+Kiki wants to be a personal assistant. This document distinguishes what the application does today from that longer-term ambition; aspirations are not API guarantees.
 
-The tests run against an API root URL. Examples below use `/` for that URL;
-individual todo URLs are supplied by the API in each todo's `url` field.
+## What exists today
 
-## Todo representation
+The current application is a small todo service backed by SQLite. Its collection is at `/todos`, with GUID-based individual routes at `/todos/{id}`. Clients can list, create, retrieve, update, and delete todos. See [API.md](API.md) for request and response details.
 
-A todo is a JSON object. The tests rely on these fields:
+A todo currently has `id`, `title`, `completed`, `priority`, `createdAt`, and nullable `completedAt` fields. Lists are ordered by ascending priority. New todos are incomplete and use priority `0` unless a priority is supplied. Completion timestamps track transitions into and out of the completed state.
 
-- `title`: the todo's text.
-- `completed`: whether the todo is complete.
-- `url`: a string URL that identifies and retrieves that todo.
-- `order`: an optional numeric value used to track a todo's order.
+The application currently permits anonymous endpoint access and does not configure CORS. It connects to SQLite at `d:/temp/kiki.db`; startup does not apply the existing database migration. These are descriptions of the implementation, not recommendations for exposing a service publicly.
 
-## API availability and root behavior
+## What Kiki aspires to become
 
-The API root must:
+The project's north star is a personal assistant rather than only a todo list. That ambition is intentionally broader than the current feature set: the repository does not yet define or implement assistant conversations, reminders, scheduling, integrations, or other assistant workflows. No client should treat those capabilities as available today.
 
-1. Accept a `GET` request. This checks that the service can be reached and that
-   browser cross-origin access (CORS) is configured well enough for the request.
-2. Accept a `POST` containing a todo and return that todo as JSON, including
-   the posted title.
-3. Accept a `DELETE` request.
-4. After the root is deleted, return an empty JSON array (`[]`) from `GET`.
+A gentle way to grow toward that goal is to decide which personal workflow Kiki should help with first, then add a small, testable capability and document its actual behavior. The API contract can evolve as those needs become clearer; Todo-Backend compatibility is optional, not the current product specification.
 
-## Creating todos
+## Historical Todo-Backend guidance
 
-Before the creation checks, the test suite clears the list by sending
-`DELETE` to the API root.
-
-1. **Add a todo to the list.** Posting a todo with the title `"walk the dog"`
-   creates it. A subsequent `GET` of the root returns a list with one item
-   whose title is `"walk the dog"`.
-2. **New todos start incomplete.** If `completed` is not provided, the
-   returned todo has `completed: false`.
-3. **Every new todo has its own URL.** The `url` field is a string.
-4. **A todo's URL retrieves that todo.** After creation, sending `GET` to its
-   `url` returns the todo, including its title.
-
-## Reading and changing an existing todo
-
-Before these checks, the suite clears the list.
-
-1. **Find a todo from the list.** Create two todos, get the root list, and use
-   the first item's `url` to retrieve an individual todo.
-2. **Change the title.** Send `PATCH` to a todo's URL with a new `title`; the
-   response contains the updated title.
-3. **Change completion status.** Send `PATCH` with `completed: true`; the
-   response reports the todo as completed.
-4. **Keep changes.** After changing a todo's title and completion status, both
-   its individual URL and the root list show the updated values when fetched
-   again.
-5. **Delete an individual todo.** Send `DELETE` to its URL. The root list is
-   empty afterward.
-
-## Tracking an order value
-
-These checks use the optional numeric `order` field:
-
-1. **Set the order when creating a todo.** Posting a todo with `order: 523`
-   returns a todo with that value.
-2. **Change the order.** Sending `PATCH` with `order: 95` updates the returned
-   todo to that value.
-3. **Keep the changed order.** Fetching the todo again after the update still
-   returns `order: 95`.
-
-These checks verify that the `order` value can be stored, updated, and
-retrieved. They do **not** check that the root list is sorted by that value.
-
-## What these tests do not prescribe
-
-The suite checks whether requests succeed and whether the specified JSON fields
-and list contents are present. It does not prescribe exact HTTP status codes,
-the complete shape of every response, behavior for invalid input, or how todos
-are ordered in the list.
+Earlier versions of this document described the [Todo-Backend JavaScript test suite](https://github.com/TodoBackend/todo-backend-js-spec/blob/master/js/specs.js) as the API contract. That suite expects a different shape and routing convention, including `url` and `order` fields, root-relative collection operations, create-time `completed`, and browser CORS support. Kiki does not currently meet that contract. The old suite may remain a useful reference only if compatibility becomes an explicit future goal.

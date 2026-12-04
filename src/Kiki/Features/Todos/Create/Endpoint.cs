@@ -3,7 +3,6 @@
 using Common.Data;
 using Domain;
 using FastEndpoints;
-using JetBrains.Annotations;
 
 internal sealed class Endpoint(AppDbContext db) : 
     Endpoint<Request, TodoItem>
@@ -37,6 +36,3 @@ internal sealed class Endpoint(AppDbContext db) :
         await this.Send.OkAsync(response, ct);
     }
 }
-
-[UsedImplicitly]
-public sealed record Request(string Title, int? Priority);

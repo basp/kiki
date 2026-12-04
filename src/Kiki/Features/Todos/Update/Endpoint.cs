@@ -2,7 +2,6 @@
 
 using Common.Data;
 using FastEndpoints;
-using JetBrains.Annotations;
 
 internal sealed class Endpoint(AppDbContext db) : 
     Endpoint<Request, TodoItem>
@@ -49,10 +48,3 @@ internal sealed class Endpoint(AppDbContext db) :
         await this.Send.OkAsync(response, ct);
     }
 }
-
-[UsedImplicitly]
-internal sealed record Request(
-    Guid Id,
-    string? Title,
-    bool? Completed,
-    int? Priority);

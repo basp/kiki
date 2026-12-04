@@ -2,7 +2,6 @@
 
 using Common.Data;
 using FastEndpoints;
-using JetBrains.Annotations;
 using Microsoft.EntityFrameworkCore;
 
 internal sealed class Endpoint(AppDbContext db) :
@@ -37,6 +36,3 @@ internal sealed class Endpoint(AppDbContext db) :
         await this.Send.OkAsync(response, ct);
     }
 }
-
-[UsedImplicitly]
-internal sealed record Request(Guid Id);

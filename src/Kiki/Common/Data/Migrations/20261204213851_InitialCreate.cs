@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Kiki.Common.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261204201605_InitialCreate : Migration
+public partial class _20261204213851_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -19,12 +19,18 @@ public partial class _20261204201605_InitialCreate : Migration
                 title = table.Column<string>(type: "TEXT", maxLength: 1024, nullable: false),
                 completed = table.Column<bool>(type: "INTEGER", nullable: false),
                 priority = table.Column<int>(type: "INTEGER", nullable: false),
+                created_at = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
                 completed_at = table.Column<DateTimeOffset>(type: "TEXT", nullable: true)
             },
             constraints: table =>
             {
                 table.PrimaryKey("PK_Todos", x => x.id);
             });
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Todos_priority",
+            table: "Todos",
+            column: "priority");
 
         migrationBuilder.CreateIndex(
             name: "IX_Todos_title",

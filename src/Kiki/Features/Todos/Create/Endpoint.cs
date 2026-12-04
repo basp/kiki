@@ -21,6 +21,7 @@ internal sealed class Endpoint(AppDbContext db) :
         {
             Title = req.Title,
             Priority = req.Priority ?? 0,
+            CreatedAt = DateTimeOffset.UtcNow,
         };
         
         await db.Todos.AddAsync(item, ct);

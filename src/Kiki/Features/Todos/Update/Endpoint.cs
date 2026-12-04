@@ -24,16 +24,10 @@ internal sealed class Endpoint(AppDbContext db) :
             await this.Send.NotFoundAsync(ct);
             return;
         }
-        
+
         item.Title = req.Title ?? item.Title;
         item.Priority = req.Priority ?? item.Priority;
-        item.CompletedAt = Endpoint.IfJustCompleted(item, req)
-            ? DateTimeOffset.UtcNow
-            : item.CompletedAt;
-        // NOTE:
-        // Make sure to update `CompletedAt` before updating `Completed`.
-        // If you don't, the `IfJustCompleted` method will return `false`
-        // when it should return `true`.
+        item.CompletedAt = Endpoint.GetCompletedAt(item, req);
         item.Completed = req.Completed ?? item.Completed;
 
         await db.SaveChangesAsync(ct);
@@ -49,8 +43,31 @@ internal sealed class Endpoint(AppDbContext db) :
         await this.Send.OkAsync(response, ct);
     }
 
-    private static bool IfJustCompleted(
+    private static DateTimeOffset? GetCompletedAt(
         Todo item,
-        Request request) =>
-        !item.Completed && request.Completed == true;
+        Request request)
+    {
+        if (JustUncompleted(item, request))
+        {
+            return null;
+        }
+        
+        if (JustCompleted(item, request))
+        {
+            return DateTimeOffset.UtcNow;
+        }
+        
+        return null;
+    }
+
+private static bool JustUncompleted(
+    Todo item,
+    Request request) =>
+    item.Completed && request.Completed == false;
+
+private static bool JustCompleted(
+    Todo item,
+    Request request) =>
+    !item.Completed && request.Completed == true;
+
 }

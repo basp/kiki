@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 [PrimaryKey(nameof(Id))]
 [Index(nameof(Title))]
+[Index(nameof(Priority))]
 public class Todo
 {
     [Column("id")]
@@ -21,10 +22,11 @@ public class Todo
 
     [Column("priority")]
     public int Priority { get; set; }
-    
-    [Column("created_at")]
-    public DateTimeOffset CreatedAt { get; } = DateTimeOffset.UtcNow;
-    
+
+    [Required] 
+    [Column("created_at")] 
+    public DateTimeOffset CreatedAt { get; init; }
+
     [Column("completed_at")]
     public DateTimeOffset? CompletedAt { get; set; }
 }

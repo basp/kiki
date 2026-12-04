@@ -22,7 +22,8 @@ internal class Endpoint(AppDbContext db) :
         
         if (item is null)
         {
-            await this.Send.NotFoundAsync();
+            await this.Send.NotFoundAsync(ct);
+            return;
         }
         
         var response = new TodoItem(

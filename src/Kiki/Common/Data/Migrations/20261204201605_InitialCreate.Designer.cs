@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Kiki.Common.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261204183400_InitialCreate")]
-partial class _20261204183400_InitialCreate
+[Migration("20261204201605_InitialCreate")]
+partial class _20261204201605_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,26 +24,30 @@ partial class _20261204183400_InitialCreate
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("TEXT");
+                    .HasColumnType("TEXT")
+                    .HasColumnName("id");
 
                 b.Property<bool>("Completed")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("completed");
 
                 b.Property<DateTimeOffset?>("CompletedAt")
-                    .HasColumnType("TEXT");
-
-                b.Property<DateTimeOffset>("CreatedAt")
-                    .HasColumnType("TEXT");
+                    .HasColumnType("TEXT")
+                    .HasColumnName("completed_at");
 
                 b.Property<int>("Priority")
-                    .HasColumnType("INTEGER");
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("priority");
 
                 b.Property<string>("Title")
                     .IsRequired()
                     .HasMaxLength(1024)
-                    .HasColumnType("TEXT");
+                    .HasColumnType("TEXT")
+                    .HasColumnName("title");
 
                 b.HasKey("Id");
+
+                b.HasIndex("Title");
 
                 b.ToTable("Todos");
             });

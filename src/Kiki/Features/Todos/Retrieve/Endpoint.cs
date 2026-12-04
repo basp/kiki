@@ -5,7 +5,7 @@ using FastEndpoints;
 using JetBrains.Annotations;
 using Microsoft.EntityFrameworkCore;
 
-internal class Endpoint(AppDbContext db) :
+internal sealed class Endpoint(AppDbContext db) :
     Endpoint<Request>
 {
     public override void Configure()

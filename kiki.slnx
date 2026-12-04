@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Kiki.Cli/Kiki.Cli.csproj" />
     <Project Path="src/Kiki/Kiki.csproj" />
   </Folder>
 </Solution>

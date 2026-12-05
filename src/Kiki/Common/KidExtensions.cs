@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http.Json;
 
 public static class KidExtensions
 {
-    public static void UseKindIds(this JsonOptions options)
+    public static void UseKids(this JsonOptions options)
     {
         options
             .SerializerOptions

@@ -13,12 +13,15 @@ internal sealed class Endpoint(AppDbContext db) :
         this.AllowAnonymous();
     }
 
-    public override async Task HandleAsync(Request req, CancellationToken ct)
+    public override async Task HandleAsync(
+        Request req, 
+        CancellationToken ct)
     {
-        var item = await db
-            .Todos
+        var item = await db.Todos
             .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == req.Id, ct);
+            .FirstOrDefaultAsync(
+                x => x.Id == req.Id, 
+                ct);
 
         if (item != null)
         {

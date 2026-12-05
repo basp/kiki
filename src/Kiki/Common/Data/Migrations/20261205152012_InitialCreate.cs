@@ -6,11 +6,24 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Kiki.Common.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261205141157_InitialCreate : Migration
+public partial class _20261205152012_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.CreateTable(
+            name: "kitchens",
+            columns: table => new
+            {
+                id = table.Column<Guid>(type: "TEXT", nullable: false),
+                name = table.Column<string>(type: "TEXT", maxLength: 1024, nullable: false),
+                created_at = table.Column<DateTimeOffset>(type: "TEXT", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_kitchens", x => x.id);
+            });
+
         migrationBuilder.CreateTable(
             name: "todos",
             columns: table => new
@@ -28,6 +41,12 @@ public partial class _20261205141157_InitialCreate : Migration
             });
 
         migrationBuilder.CreateIndex(
+            name: "IX_kitchens_name",
+            table: "kitchens",
+            column: "name",
+            unique: true);
+
+        migrationBuilder.CreateIndex(
             name: "IX_todos_priority",
             table: "todos",
             column: "priority");
@@ -41,6 +60,9 @@ public partial class _20261205141157_InitialCreate : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.DropTable(
+            name: "kitchens");
+
         migrationBuilder.DropTable(
             name: "todos");
     }

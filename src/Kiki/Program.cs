@@ -6,7 +6,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(ef =>
 {
-    ef.UseSqlite("Data Source=d:/temp/kiki.db");
+    var connectionString = builder
+        .Configuration
+        .GetConnectionString("DefaultConnection");
+    
+    ef.UseSqlite(connectionString);
 });
 
 builder.Services.AddFastEndpoints();

@@ -9,3 +9,5 @@ obj/
 
 appsettings.json
 appsettings.Development.json
+
+*.sln.DotSettings.user

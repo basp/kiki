@@ -10,6 +10,8 @@ public readonly record struct Kid(Guid Value) : IParsable<Kid>
         "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     private const int EncodedLength = 22;
     private const int Base = 62;
+    private const int UppercaseOffset = 10;
+    private const int LowercaseOffset = 36;
     private const int ByteLength = 16;
 
     public static Kid New() => new(Guid.CreateVersion7());
@@ -45,8 +47,8 @@ public readonly record struct Kid(Guid Value) : IParsable<Kid>
             var val = c switch
             {
                 >= '0' and <= '9' => c - '0',
-                >= 'A' and <= 'Z' => c - 'A' + 10,
-                >= 'a' and <= 'z' => c - 'a' + 36,
+                >= 'A' and <= 'Z' => c - 'A' + UppercaseOffset,
+                >= 'a' and <= 'z' => c - 'a' + LowercaseOffset,
                 _ => -1
             };
 

@@ -49,14 +49,14 @@ internal sealed class Endpoint(AppDbContext db) :
     {
         // Client decided this item wasn't done after all.
         // Return indeterminate completion time (`null`).
-        if (JustUncompleted(item, request))
+        if (Endpoint.JustUncompleted(item, request))
         {
             return null;
         }
 
         // Client decided this item was completed.
         // Return the current time offset (in UTC).
-        if (JustCompleted(item, request))
+        if (Endpoint.JustCompleted(item, request))
         {
             return DateTimeOffset.UtcNow;
         }

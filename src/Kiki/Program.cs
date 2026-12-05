@@ -2,13 +2,15 @@ using FastEndpoints;
 using Kiki.Common.Data;
 using Microsoft.EntityFrameworkCore;
 
+const string DefaultConnectionString = "Default";
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(ef =>
 {
     var connectionString = builder
         .Configuration
-        .GetConnectionString("Default");
+        .GetConnectionString(DefaultConnectionString);
     
     ef.UseSqlite(connectionString);
 });

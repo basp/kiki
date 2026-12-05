@@ -10,7 +10,13 @@ public class KidJsonConverter : JsonConverter<Kid>
         Type typeToConvert,
         JsonSerializerOptions options)
     {
-        return new Kid(reader.GetGuid());
+        if (reader.TokenType != JsonTokenType.String
+            || !Kid.TryParse(reader.GetString(), provider: null, out var kid))
+        {
+            throw new JsonException("The JSON value is not a valid base-62 Kid.");
+        }
+
+        return kid;
     }
 
     public override void Write(

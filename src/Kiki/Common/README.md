@@ -33,6 +33,6 @@ Parsing does not validate the UUID version or variant. Every accepted 128-bit nu
 
 ## ASP.NET Core JSON and database storage
 
-`KidExtensions.UseKindIds()` registers `KidJsonConverter` on ASP.NET Core HTTP JSON options; the application calls it from `ConfigureHttpJsonOptions`. The converter writes a `Kid` using its base-62 `ToString()` representation. Its read path instead calls `Utf8JsonReader.GetGuid()`, so it expects a GUID string accepted by that API and does **not** read the base-62 string that the write path emits. JSON serialization and deserialization are therefore not symmetric; `IParsable<Kid>` does not change the converter's JSON behavior.
+`KidExtensions.UseKindIds()` registers `KidJsonConverter` on ASP.NET Core HTTP JSON options; the application calls it from `ConfigureHttpJsonOptions`. The converter writes a `Kid` using its base-62 `ToString()` representation and reads that same 22-character format using `Kid.TryParse`. Invalid base-62 strings and non-string JSON values are rejected with `JsonException`; GUID-formatted strings are not accepted by the converter.
 
 The EF Core todo configuration converts `Kid` to its underlying `Guid` for storage and reconstructs the wrapper when reading. The database therefore stores the GUID value, not the 22-character API representation.

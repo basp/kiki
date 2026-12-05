@@ -8,7 +8,7 @@ builder.Services.AddDbContext<AppDbContext>(ef =>
 {
     var connectionString = builder
         .Configuration
-        .GetConnectionString("DefaultConnection");
+        .GetConnectionString("Default");
     
     ef.UseSqlite(connectionString);
 });

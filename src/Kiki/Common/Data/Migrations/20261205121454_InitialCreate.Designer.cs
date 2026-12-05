@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Kiki.Common.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261204213851_InitialCreate")]
-partial class _20261204213851_InitialCreate
+[Migration("20261205121454_InitialCreate")]
+partial class _20261205121454_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -23,7 +23,6 @@ partial class _20261204213851_InitialCreate
         modelBuilder.Entity("Kiki.Domain.Todo", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("TEXT")
                     .HasColumnName("id");
 
@@ -55,7 +54,7 @@ partial class _20261204213851_InitialCreate
 
                 b.HasIndex("Title");
 
-                b.ToTable("Todos");
+                b.ToTable("todos");
             });
 #pragma warning restore 612, 618
     }

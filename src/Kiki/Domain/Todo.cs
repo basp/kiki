@@ -1,32 +1,18 @@
 ﻿namespace Kiki.Domain;
 
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
+using Common;
 
-[PrimaryKey(nameof(Id))]
-[Index(nameof(Title))]
-[Index(nameof(Priority))]
 public class Todo
 {
-    [Column("id")]
-    public Guid Id { get; } = Guid.CreateVersion7();
+    public ShortGuid Id { get; } = ShortGuid.New();
 
-    [Column("title")]
-    [Required]
-    [MaxLength(1024)]
     public string Title { get; set; } = null!;
 
-    [Column("completed")]
     public bool Completed { get; set; }
 
-    [Column("priority")]
     public int Priority { get; set; }
 
-    [Required] 
-    [Column("created_at")] 
     public DateTimeOffset CreatedAt { get; init; }
 
-    [Column("completed_at")]
     public DateTimeOffset? CompletedAt { get; set; }
 }

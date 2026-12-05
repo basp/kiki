@@ -9,7 +9,7 @@ internal sealed class Endpoint(AppDbContext db) :
 {
     public override void Configure()
     {
-        this.Get("/todos/{id:guid}");
+        this.Get("/todos/{id}");
         this.AllowAnonymous();
     }
 

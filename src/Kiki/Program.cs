@@ -1,4 +1,5 @@
 using FastEndpoints;
+using Kiki.Common;
 using Kiki.Common.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,6 +14,14 @@ builder.Services.AddDbContext<AppDbContext>(ef =>
         .GetConnectionString(DefaultConnectionString);
     
     ef.UseSqlite(connectionString);
+});
+
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options
+        .SerializerOptions
+        .Converters
+        .Add(new ShortGuidJsonConverter());
 });
 
 builder.Services.AddFastEndpoints();

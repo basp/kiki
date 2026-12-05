@@ -1,7 +1,9 @@
 ﻿namespace Kiki.Features.Todos;
 
+using Common;
+
 internal sealed record TodoItem(
-    Guid Id,
+    ShortGuid Id,
     string Title,
     bool Completed,
     int Priority,

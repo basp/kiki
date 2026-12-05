@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204213851_InitialCreate";
+    public override string LastMigrationId => "20261205121454_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -25,7 +25,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Kiki.Domain.Todo", b =>
             {
                 b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
                     .HasColumnType("TEXT")
                     .HasColumnName("id");
 
@@ -57,7 +56,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("Title");
 
-                b.ToTable("Todos");
+                b.ToTable("todos");
             });
 #pragma warning restore 612, 618
     }

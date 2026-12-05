@@ -18,10 +18,12 @@ builder.Services.AddDbContext<AppDbContext>(ef =>
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
-    options
-        .SerializerOptions
-        .Converters
-        .Add(new ShortGuidJsonConverter());
+    options.UseKindIds();
+
+    // options
+    //     .SerializerOptions
+    //     .Converters
+    //     .Add(new ShortGuidJsonConverter());
 });
 
 builder.Services.AddFastEndpoints();

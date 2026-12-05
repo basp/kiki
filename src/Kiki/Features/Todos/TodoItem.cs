@@ -3,7 +3,7 @@
 using Common;
 
 internal sealed record TodoItem(
-    ShortGuid Id,
+    Kid2 Id,
     string Title,
     bool Completed,
     int Priority,

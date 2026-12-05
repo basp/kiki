@@ -4,7 +4,7 @@ using Common;
 
 public class Todo
 {
-    public ShortGuid Id { get; } = ShortGuid.New();
+    public Kid2 Id { get; } = Kid2.New();
 
     public string Title { get; set; } = null!;
 

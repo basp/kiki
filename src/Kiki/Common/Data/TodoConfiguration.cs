@@ -11,24 +11,24 @@ public class TodoConfiguration : IEntityTypeConfiguration<Todo>
         builder.Property(x => x.Id)
             .HasColumnName("id")
             .HasConversion(
-                x => x.Value, 
-                value => new ShortGuid(value));
-        
+                x => x.Value,
+                value => new Kid2(value));
+
         builder.Property(x => x.Title)
             .HasColumnName("title")
             .IsRequired()
             .HasMaxLength(1024);
-        
+
         builder.Property(x => x.Completed)
             .HasColumnName("completed");
-        
+
         builder.Property(x => x.Priority)
             .HasColumnName("priority");
 
         builder.Property(x => x.CreatedAt)
             .HasColumnName("created_at")
             .IsRequired();
-        
+
         builder.Property(x => x.CompletedAt)
             .HasColumnName("completed_at");
 
@@ -36,7 +36,7 @@ public class TodoConfiguration : IEntityTypeConfiguration<Todo>
 
         builder.HasIndex(x => x.Title);
         builder.HasIndex(x => x.Priority);
-        
+
         builder.ToTable("todos");
     }
 }

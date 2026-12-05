@@ -47,27 +47,32 @@ internal sealed class Endpoint(AppDbContext db) :
         Todo item,
         Request request)
     {
+        // Client decided this item wasn't done after all.
+        // Return indeterminate completion time (`null`).
         if (JustUncompleted(item, request))
         {
             return null;
         }
-        
+
+        // Client decided this item was completed.
+        // Return the current time offset (in UTC).
         if (JustCompleted(item, request))
         {
             return DateTimeOffset.UtcNow;
         }
-        
-        return item.CompletedAt;
+
+        // Client just changed title or something unrelated to completion.
+        // Return the existing completion time offset (if any).
+        return item.CompletedAt; 
     }
 
-private static bool JustUncompleted(
-    Todo item,
-    Request request) =>
-    item.Completed && request.Completed == false;
+    private static bool JustUncompleted(
+        Todo item,
+        Request request) =>
+        item.Completed && request.Completed == false;
 
-private static bool JustCompleted(
-    Todo item,
-    Request request) =>
-    !item.Completed && request.Completed == true;
-
+    private static bool JustCompleted(
+        Todo item,
+        Request request) =>
+        !item.Completed && request.Completed == true;
 }

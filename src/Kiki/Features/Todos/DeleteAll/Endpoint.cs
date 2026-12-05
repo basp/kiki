@@ -15,6 +15,7 @@ internal sealed class Endpoint(AppDbContext db) :
 
     public override async Task HandleAsync(CancellationToken ct)
     {
+        // Not ideal. Bulk delete would probably behove us.
         var items = await db.Todos.ToListAsync(ct);
         db.Todos.RemoveRange(items);
         await db.SaveChangesAsync(ct);

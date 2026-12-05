@@ -4,7 +4,7 @@ using Common;
 
 public class Todo
 {
-    public Kid2 Id { get; } = Kid2.New();
+    public Kid Id { get; } = Kid.New();
 
     public string Title { get; set; } = null!;
 

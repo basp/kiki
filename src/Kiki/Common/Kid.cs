@@ -1,54 +1,89 @@
 ﻿namespace Kiki.Common;
 
-using System.Buffers.Text;
+using System.Buffers.Binary;
 using System.Diagnostics.CodeAnalysis;
 
 public readonly record struct Kid(Guid Value) : IParsable<Kid>
 {
-    public static Kid New() => new(Guid.CreateVersion7());
+    // ASCII-sorted alphabet preserves UUIDv7 chronological sort order.
+    private const string Alphabet = 
+        "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    private const int EncodedLength = 22;
+    private const int Base = 62;
+    private const int ByteLength = 16;
 
+    public static Kid New() => new(Guid.CreateVersion7());
+    
     public static Kid Parse(string s, IFormatProvider? provider)
     {
-        Span<byte> bytes = stackalloc byte[16];
-        if (!Base64Url.TryDecodeFromChars(s, bytes, out var written) ||
-            written != 16)
-        {
-            throw new FormatException();
-        }
-
-        // Encoding with bigEndian: true preserves the chronological
-        // lexicographical sorting of UUIDv7 even in its encoded string form.
-        return new Kid(new Guid(bytes, bigEndian: true));
+        return !Kid.TryParse(s, provider, out var kid) 
+            ? throw new FormatException() 
+            : kid;
     }
 
     public static bool TryParse(
-        [NotNullWhen(true)] string? s,
-        IFormatProvider? provider,
+        [NotNullWhen(true)] string? s, 
+        IFormatProvider? provider, 
         out Kid result)
     {
         result = default;
 
-        if (string.IsNullOrWhiteSpace(s) ||
-            s.Length != 22)
+        if (string.IsNullOrWhiteSpace(s))
         {
             return false;
         }
-
-        Span<byte> bytes = stackalloc byte[16];
-        if (!Base64Url.TryDecodeFromChars(s, bytes, out var written) ||
-            written != 16)
+        
+        if (s.Length != EncodedLength)
         {
+            result = default;
             return false;
         }
 
+        UInt128 number = 0;
+        foreach (var c in s)
+        {
+            var val = c switch
+            {
+                >= '0' and <= '9' => c - '0',
+                >= 'A' and <= 'Z' => c - 'A' + 10,
+                >= 'a' and <= 'z' => c - 'a' + 36,
+                _ => -1
+            };
+
+            if (val < 0)
+            {
+                return false;
+            }
+            
+            if (number > (UInt128.MaxValue - (uint)val ) / Base)
+            {
+                return false;
+            }
+
+            number = (number * Base) + (uint)val;
+        }
+
+        Span<byte> bytes = stackalloc byte[ByteLength];
+        BinaryPrimitives.WriteUInt128BigEndian(bytes, number);
         result = new Kid(new Guid(bytes, bigEndian: true));
         return true;
     }
-
+    
     public override string ToString()
     {
-        Span<byte> bytes = stackalloc byte[16];
+        Span<byte> bytes = stackalloc byte[ByteLength];
+        // Write big-endian bytes so the UUIDv7 timestamp remains at the start
+        // of the encoded string.
         this.Value.TryWriteBytes(bytes, bigEndian: true, out _);
-        return Base64Url.EncodeToString(bytes);
+        var number = BinaryPrimitives.ReadUInt128BigEndian(bytes);
+        return string.Create(EncodedLength, number, static (span, num) =>
+        {
+            for (var i = EncodedLength - 1; i >= 0; i--)
+            {
+                (num, var remainder) = 
+                    UInt128.DivRem(num, Base);
+                span[i] = Alphabet[(int)remainder];
+            }
+        });
     }
 }

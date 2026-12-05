@@ -4,7 +4,7 @@ Kiki wants to be your personal assistant. Today, Kiki is a small SQLite-backed t
 
 ## The direction
 
-The ambition is broader than a todo list, but assistant conversations, reminders, scheduling and integrations are not defined or implemented yet. A gentle next step is to choose one personal workflow, make it useful, and let the API grow alongside it. Todo-Backend compatibility is optional, not a current product requirement.
+The ambition is broader than a todo list, but assistant conversations, reminders, scheduling and integrations are not defined or implemented yet. A gentle next step is to choose one personal workflow, make it useful, and let the API grow alongside it.
 
 ## Getting started
 
@@ -46,7 +46,7 @@ Todos with equal priority have no specified secondary ordering.
 
 ```json
 {
-  "id": "AZt8AAAAcACAAAAAAAAAAQ",
+  "id": "03236SQrToA6ihqugPll43",
   "title": "walk the dog",
   "completed": false,
   "priority": 0,
@@ -57,16 +57,16 @@ Todos with equal priority have no specified secondary ordering.
 
 | Field | Meaning |
 | --- | --- |
-| `id` | ShortGuid identifier (see below) |
+| `id` | `Kid` identifier, encoded as a 22-character base-62 string (see below) |
 | `title` | Todo text |
 | `completed` | Whether the todo is complete |
 | `priority` | Integer priority; defaults to `0` on creation |
 | `createdAt` | UTC creation timestamp |
 | `completedAt` | Nullable UTC completion timestamp |
 
-### ShortGuid identifiers
+### `Kid` identifiers
 
-Todos use `ShortGuid`, which wraps a UUIDv7 and is written in API responses as a 22-character, unpadded Base64URL string. Use that short form in `/todos/{id}` routes. The database stores the underlying GUID value, not the short string. The JSON converter's read path accepts conventional GUID strings; it does not parse the short Base64URL representation, so JSON read and write formats are not symmetric.
+Todo IDs use `Kid`, a wrapper around `Guid`. New IDs are created as UUIDv7 and are written in API responses as fixed-width, 22-character base-62 strings; use that form in `/todos/{id}` routes. The database stores the underlying GUID value, not the short string. The JSON converter writes base-62 but reads GUID strings, so JSON read and write formats are not symmetric. See the [Kid documentation](src/Kiki/Common/README.md) for the encoding algorithm, constants, parsing rules, and ordering details.
 
 ### Create
 

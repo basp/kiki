@@ -14,10 +14,21 @@ var createTodo = new Command(
     "create", 
     "Create a new todo.");
 
+var kid = new Command(
+    "kid",
+    "Play around with kind ids.");
+
+var createKid = new Command(
+    "create",
+    "Create a new kind id.");
+
+kid.Add(createKid);
+
 todos.Add(listTodos);
 todos.Add(createTodo);
 
 rootCommand.Add(todos);
+rootCommand.Add(kid);
 
 var parseResult = rootCommand.Parse(args);
 await parseResult.InvokeAsync();

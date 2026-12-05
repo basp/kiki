@@ -9,6 +9,6 @@ public static class KidExtensions
         options
             .SerializerOptions
             .Converters
-            .Add(new Kid2JsonConverter());
+            .Add(new KidJsonConverter());
     }
 }

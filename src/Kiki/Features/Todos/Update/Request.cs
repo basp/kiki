@@ -5,7 +5,7 @@ using JetBrains.Annotations;
 
 [UsedImplicitly]
 internal sealed record Request(
-    Kid2 Id,
+    Kid Id,
     string? Title,
     bool? Completed,
     int? Priority);

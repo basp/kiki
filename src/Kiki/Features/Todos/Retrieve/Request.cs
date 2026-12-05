@@ -4,4 +4,4 @@ using Common;
 using JetBrains.Annotations;
 
 [UsedImplicitly]
-internal sealed record Request(Kid2 Id);
+internal sealed record Request(Kid Id);

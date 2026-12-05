@@ -12,7 +12,7 @@ public class TodoConfiguration : IEntityTypeConfiguration<Todo>
             .HasColumnName("id")
             .HasConversion(
                 x => x.Value,
-                value => new Kid2(value));
+                value => new Kid(value));
 
         builder.Property(x => x.Title)
             .HasColumnName("title")

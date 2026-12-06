@@ -8,7 +8,7 @@ The ambition is broader than a todo list, but assistant conversations, reminders
 
 ## Getting started
 
-The application targets .NET 11 and uses FastEndpoints and Entity Framework Core with SQLite. It reads the database connection from the `ConnectionStrings:Default` configuration key; the checked-in `src/Kiki/appsettings.Example.json` is only an example and its database path is a placeholder. The following PowerShell commands configure a database file at the repository root and use that same connection for the migration and application:
+The application targets .NET 11 and uses FastEndpoints and Entity Framework Core with SQLite. It reads `ConnectionStringName` to select a connection from `ConnectionStrings:<name>`; the checked-in `src/Kiki/appsettings.Example.json` is only an example and its database path is a placeholder. The following PowerShell commands select the `Default` connection, configure a database file at the repository root, and use that same connection for the migration and application:
 
 If the EF Core command-line tool is not installed, install the version matching the project's EF Core packages:
 
@@ -19,13 +19,14 @@ dotnet tool install --global dotnet-ef --version 11.0.0
 From the repository root, set the connection string, apply the existing migration, then start the application:
 
 ```powershell
+$env:ConnectionStringName = 'Default'
 $databasePath = Join-Path (Get-Location) 'kiki.db'
 $env:ConnectionStrings__Default = "Data Source=$databasePath"
 dotnet ef database update --project src\Kiki\Kiki.csproj --startup-project src\Kiki\Kiki.csproj
 dotnet run --project src\Kiki\Kiki.csproj
 ```
 
-Startup does **not** apply migrations automatically. Keep the environment variable set in the shell that runs the application so it uses the same database. The `http` launch profile uses `http://localhost:5299`; the actual address is shown in the application output.
+Startup does **not** apply migrations automatically. Keep both environment variables set in the shell that runs the application so it selects and uses the same database. The `http` launch profile uses `http://localhost:5299`; the actual address is shown in the application output.
 
 ## Todo API
 
@@ -112,6 +113,16 @@ Updates that do not change completion state preserve the existing timestamp.
 
 The API has no authentication or explicit request validation. The model declares a maximum title length of 1,024 characters, but the handlers do not enforce it as request validation. These notes describe the current implementation rather than a promise about future behavior.
 
-## CLI status
+## CLI
 
-The separate CLI project currently declares `todos list` and `todos create` command names, but neither command has an implementation or connects to the API. They are placeholders and do not list or create todos yet.
+The separate CLI project can be run with commands such as:
+
+```powershell
+dotnet run --project src\Kiki.Cli\Kiki.Cli.csproj -- todos list
+dotnet run --project src\Kiki.Cli\Kiki.Cli.csproj -- type-ids create --prefix todo
+```
+
+- `todos list` fetches and prints todos from `http://localhost:5299/todos`. The API must be running at that address; the CLI currently has no option to configure it.
+- `todos create` is declared but not implemented yet.
+- `type-ids create` generates and prints a type ID; `--prefix` is optional.
+- `type-ids test` prints sandbox output for typed and untyped type IDs and their JSON serialization.

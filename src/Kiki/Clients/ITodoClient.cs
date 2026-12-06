@@ -7,19 +7,19 @@ using Models;
 public interface ITodoClient
 {
     public Task<IEnumerable<TodoItem>> ListAllAsync(
-        CancellationToken cancellationToken = default);
+        CancellationToken ct = default);
     
     public Task<IEnumerable<TodoItem>> ListAsync(
-        CancellationToken cancellationToken = default);
+        CancellationToken ct = default);
     
     public Task<TodoItem?> CreateAsync(
         string description,
         int? priority,
-        CancellationToken cancellationToken = default);
+        CancellationToken ct = default);
     
     public Task DeleteAsync(
         TypeId<Todo> id,
-        CancellationToken cancellationToken = default);
+        CancellationToken ct = default);
     
     public Task DeleteAllAsync(
         CancellationToken ct = default);

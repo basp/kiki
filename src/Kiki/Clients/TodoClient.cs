@@ -22,10 +22,10 @@ public class TodoClient(Uri baseAddress) : ITodoClient
     }
 
     public async Task<IEnumerable<TodoItem>> ListAsync(
-        CancellationToken cancellationToken = default)
+        CancellationToken ct = default)
     {
         var all = 
-            await this.ListAllAsync(cancellationToken);
+            await this.ListAllAsync(ct);
         return all.Where(x => !x.Completed);
     }
 

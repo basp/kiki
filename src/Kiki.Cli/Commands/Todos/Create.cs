@@ -26,7 +26,7 @@ public class Create : Command
                 .CreateAsync(
                     description,
                     priority: 0,
-                    cancellationToken: ct);
+                    ct: ct);
             var json = JsonSerializer.Serialize(
                 result, 
                 jsonSerializerOptions);

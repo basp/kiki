@@ -1,8 +1,8 @@
-﻿using Kiki.TypeId;
-using System.CommandLine;
+﻿using System.CommandLine;
 using System.Text.Json;
 using JetBrains.Annotations;
-using Kiki.TypeId.Json;
+using Kiki.Common;
+using Kiki.Common.Json;
 
 const string DevelopmentBaseAdress = "http://localhost:5299/"; 
 

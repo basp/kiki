@@ -1,6 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <AssemblyName>kiki</AssemblyName>
         <OutputType>Exe</OutputType>
         <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -9,5 +8,8 @@
     <ItemGroup>
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
         <PackageReference Include="System.CommandLine" Version="3.0.0" />
+    </ItemGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\Kiki\Kiki.csproj" />
     </ItemGroup>
 </Project>

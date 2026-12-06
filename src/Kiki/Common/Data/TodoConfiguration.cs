@@ -1,6 +1,7 @@
 ﻿namespace Kiki.Common.Data;
 
 using Domain;
+using EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,9 +11,7 @@ public class TodoConfiguration : IEntityTypeConfiguration<Todo>
     {
         builder.Property(x => x.Id)
             .HasColumnName("id")
-            .HasConversion(
-                x => x.Value,
-                x => new Kid(x));
+            .HasTypeIdToStringConversion();
 
         builder.Property(x => x.Title)
             .HasColumnName("title")

@@ -23,7 +23,6 @@ builder.Services.AddDbContext<AppDbContext>(ef =>
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
-    options.UseKids();
     options.SerializerOptions
             .Converters
             .Add(new TypeIdJsonConverter());

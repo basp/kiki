@@ -4,7 +4,7 @@ using Common;
 
 public class Kitchen
 {
-    public Kid Id { get; } = Kid.New();
+    public TypeId<Kitchen> Id { get; } = TypeId.New<Kitchen>();
 
     public string Name { get; set; } = null!;
 

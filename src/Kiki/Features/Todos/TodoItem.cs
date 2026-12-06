@@ -1,9 +1,10 @@
 ﻿namespace Kiki.Features.Todos;
 
 using Common;
+using Domain;
 
 internal sealed record TodoItem(
-    Kid Id,
+    TypeId<Todo> Id,
     string Title,
     bool Completed,
     int Priority,

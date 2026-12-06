@@ -1,9 +1,10 @@
 ﻿namespace Kiki.Features.Kitchens.Update;
 
 using Common;
+using Domain;
 using JetBrains.Annotations;
 
 [UsedImplicitly]
 internal sealed record Request(
-    Kid Id,
+    TypeId<Kitchen> Id,
     string? Name);

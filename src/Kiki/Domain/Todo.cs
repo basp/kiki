@@ -4,7 +4,7 @@ using Common;
 
 public class Todo
 {
-    public Kid Id { get; } = Kid.New();
+    public TypeId<Todo> Id { get; } = TypeId.New<Todo>();
 
     public string Title { get; set; } = null!;
 

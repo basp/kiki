@@ -4,5 +4,5 @@ using Common;
 
 public class Ticket
 {
-    public Kid Id { get; } = Kid.New();
+    public TypeId<Ticket> Id { get; } = TypeId.New<Ticket>();
 }

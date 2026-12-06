@@ -1,7 +1,4 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using FastEndpoints;
-using Kiki.Common;
 using Kiki.Common.Data;
 using Kiki.Common.Json;
 using Microsoft.EntityFrameworkCore;
@@ -23,13 +20,7 @@ builder.Services.AddDbContext<AppDbContext>(ef =>
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
-    options.SerializerOptions
-            .Converters
-            .Add(new TypeIdJsonConverter());
-    options.SerializerOptions.PropertyNamingPolicy =
-        JsonNamingPolicy.SnakeCaseLower;
-    options.SerializerOptions.DefaultIgnoreCondition =
-        JsonIgnoreCondition.WhenWritingNull;
+    options.SerializerOptions.UseKiki();
 });
 
 builder.Services.AddFastEndpoints();

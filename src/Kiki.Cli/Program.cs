@@ -1,11 +1,15 @@
 ﻿using System.CommandLine;
+using System.Globalization;
 using System.Text.Json;
 using JetBrains.Annotations;
 using Kiki.Clients;
 using Kiki.Common;
 using Kiki.Common.Json;
+using Kiki.Domain;
 
-var DevelopmentBaseAdress = new Uri("http://localhost:5299/"); 
+var DevelopmentBaseAdress = new Uri("http://localhost:5299/");
+
+var jsonOptions = KikiJsonSerializerOptions.Create(writeIndented: true);
 
 var rootCommand = new RootCommand("Kiki CLI");
 
@@ -20,13 +24,8 @@ var listTodos = new Command(
 listTodos.SetAction(async (_, ct) =>
 {
     var client = new KikiClient(DevelopmentBaseAdress);
-    var items = await client.ListTodosAsync();
-    var opts = new JsonSerializerOptions()
-    {
-        WriteIndented = true,
-    };
-    
-    Console.WriteLine(JsonSerializer.Serialize(items, opts)); 
+    var items = await client.ListTodosAsync(ct);
+    Console.WriteLine(JsonSerializer.Serialize(items, jsonOptions)); 
 });
 
 var createTodoDescriptionArgument =
@@ -51,11 +50,34 @@ createTodo.SetAction(async (parseResult, ct) =>
     var client = new KikiClient(DevelopmentBaseAdress);
     var item = await client.CreateTodoAsync(description, ct);
     Console.WriteLine(item!.Id.Uuid);
-    Console.WriteLine(item!.Description);
+    Console.WriteLine(item.Description);
 });
 
 createTodo.Add(createTodoDescriptionArgument);
 createTodo.Add(createTodoPriorityOption);
+
+var deleteTodo = new Command(
+    "delete",
+    "Deletes a todo item.");
+
+var deleteTodoIdArgument =
+    new Argument<TypeId<Todo>>("id")
+    {
+        Description = "The id of the todo item.",
+        CustomParser = result => 
+            TypeId.Parse<Todo>(
+                result.Tokens[0].Value,
+                CultureInfo.InvariantCulture),
+    };
+
+deleteTodo.Add(deleteTodoIdArgument);
+
+deleteTodo.SetAction(async (parseResult, ct) =>
+{
+    var id = parseResult.GetValue(deleteTodoIdArgument)!;
+    var client = new KikiClient(DevelopmentBaseAdress);
+    await client.DeleteTodoAsync(id, ct);
+});
 
 var typeIds = new Command(
     "type-ids",
@@ -132,6 +154,7 @@ typeIds.Add(testTypeId);
 
 todos.Add(listTodos);
 todos.Add(createTodo);
+todos.Add(deleteTodo);
 
 rootCommand.Add(todos);
 rootCommand.Add(typeIds);

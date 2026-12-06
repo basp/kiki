@@ -13,6 +13,10 @@ public class TimeEntryConfiguration : IEntityTypeConfiguration<TimeEntry>
             .HasColumnName("id")
             .HasTypeIdToStringConversion();
 
+        builder.Property(x => x.WorkspaceId)
+            .HasColumnName("workspace_id")
+            .HasTypeIdToStringConversion();
+        
         builder.Property(x => x.Description)
             .HasColumnName("description")
             .HasMaxLength(1024)

@@ -28,10 +28,6 @@ public readonly struct TypeId<T>(Guid uuid) :
 
     public Guid Uuid => uuid;
     
-    public static TypeId<T> New() => new(Guid.CreateVersion7());
-    
-    public static TypeId<T> New(Guid uuid) => new(uuid);
-    
     #region ITypeId    
     
     string ITypeId.Prefix => TypeId<T>.prefix;

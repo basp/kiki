@@ -66,7 +66,7 @@ testTypeId.SetAction(async (_, _) =>
 {
     var uuid = Guid.CreateVersion7();
     var untyped = TypeId.New("test", uuid);
-    var typed = TypeId<Test>.New(uuid);
+    var typed = TypeId.New<Test>();
     
     Console.WriteLine($"Untyped: {untyped}");
     Console.WriteLine($"Typed  : {typed}");

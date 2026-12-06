@@ -21,4 +21,8 @@
     <Folder Include="Common\Data\Migrations\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Kiki.TypeId\Kiki.TypeId.csproj" />
+  </ItemGroup>
+
 </Project>

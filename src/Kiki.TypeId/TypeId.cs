@@ -31,6 +31,8 @@ public readonly record struct TypeId(string Prefix, Guid Uuid) :
         
         return new TypeId(prefix, uuid);
     }
+
+    public static TypeId<T> New<T>() => new();
     
     public int Length =>
         (this.Prefix.Length > 0 

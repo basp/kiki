@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206165235_InitialCreate";
+    public override string LastMigrationId => "20261206173734_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -84,21 +84,21 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT")
                     .HasColumnName("created_at");
 
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(1024)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("description");
+
                 b.Property<int>("Priority")
                     .HasColumnType("INTEGER")
                     .HasColumnName("priority");
 
-                b.Property<string>("Title")
-                    .IsRequired()
-                    .HasMaxLength(1024)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("title");
-
                 b.HasKey("Id");
 
-                b.HasIndex("Priority");
+                b.HasIndex("Description");
 
-                b.HasIndex("Title");
+                b.HasIndex("Priority");
 
                 b.ToTable("todos");
             });

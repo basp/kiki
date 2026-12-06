@@ -1,11 +1,11 @@
-﻿namespace Kiki.Features.Todos;
+﻿namespace Kiki.Models;
 
 using Common;
 using Domain;
 
-internal sealed record TodoItem(
+public sealed record TodoItem(
     TypeId<Todo> Id,
-    string Title,
+    string Description,
     bool Completed,
     int Priority,
     DateTimeOffset CreatedAt,

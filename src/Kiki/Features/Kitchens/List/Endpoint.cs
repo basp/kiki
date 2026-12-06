@@ -3,6 +3,7 @@
 using Common.Data;
 using FastEndpoints;
 using Microsoft.EntityFrameworkCore;
+using Models;
 
 internal sealed class Endpoint(AppDbContext db) : 
     EndpointWithoutRequest<KitchenItem[]>

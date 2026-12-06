@@ -3,4 +3,4 @@
 using JetBrains.Annotations;
 
 [UsedImplicitly]
-public sealed record Request(string Title, int? Priority);
+public sealed record Request(string Description, int? Priority);

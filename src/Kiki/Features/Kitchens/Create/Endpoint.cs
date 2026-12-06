@@ -3,6 +3,7 @@
 using Common.Data;
 using Domain;
 using FastEndpoints;
+using Models;
 
 internal sealed class Endpoint(AppDbContext db) : 
     Endpoint<Request, KitchenItem>

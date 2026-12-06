@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Kiki.Common.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261206165235_InitialCreate")]
-partial class _20261206165235_InitialCreate
+[Migration("20261206173734_InitialCreate")]
+partial class _20261206173734_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -82,21 +82,21 @@ partial class _20261206165235_InitialCreate
                     .HasColumnType("TEXT")
                     .HasColumnName("created_at");
 
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(1024)
+                    .HasColumnType("TEXT")
+                    .HasColumnName("description");
+
                 b.Property<int>("Priority")
                     .HasColumnType("INTEGER")
                     .HasColumnName("priority");
 
-                b.Property<string>("Title")
-                    .IsRequired()
-                    .HasMaxLength(1024)
-                    .HasColumnType("TEXT")
-                    .HasColumnName("title");
-
                 b.HasKey("Id");
 
-                b.HasIndex("Priority");
+                b.HasIndex("Description");
 
-                b.HasIndex("Title");
+                b.HasIndex("Priority");
 
                 b.ToTable("todos");
             });

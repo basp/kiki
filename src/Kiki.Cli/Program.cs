@@ -1,10 +1,11 @@
 ﻿using System.CommandLine;
 using System.Text.Json;
 using JetBrains.Annotations;
+using Kiki.Clients;
 using Kiki.Common;
 using Kiki.Common.Json;
 
-const string DevelopmentBaseAdress = "http://localhost:5299/"; 
+var DevelopmentBaseAdress = new Uri("http://localhost:5299/"); 
 
 var rootCommand = new RootCommand("Kiki CLI");
 
@@ -16,21 +17,40 @@ var listTodos = new Command(
     "list", 
     "List your todos.");
 
-var baseAddress = new Uri(DevelopmentBaseAdress);
-var http = new HttpClient();
-http.BaseAddress = baseAddress;
-
 listTodos.SetAction(async (_, ct) =>
 {
-    var response = await http.GetAsync("todos", ct);
-    response.EnsureSuccessStatusCode();
-    var content = await response.Content.ReadAsStringAsync(ct);
-    Console.WriteLine(content);
+    var client = new KikiClient(DevelopmentBaseAdress);
+    var items = await client.ListTodosAsync();
+    Console.WriteLine(JsonSerializer.Serialize(items)); 
 });
+
+var createTodoDescriptionArgument =
+    new Argument<string>("description")
+    {
+        Description = "The description for the todo item.",
+    };
+
+var createTodoPriorityOption =
+    new Option<int>("priority")
+    {
+        Description = "The priority of the todo item.",
+    };
 
 var createTodo = new Command(
     "create", 
     "Create a new todo.");
+
+createTodo.SetAction(async (parseResult, cs) =>
+{
+    var description = parseResult.GetValue(createTodoDescriptionArgument)!;
+    var client = new KikiClient(DevelopmentBaseAdress);
+    var item = await client.CreateTodoAsync(description);
+    Console.WriteLine(item!.Id.Uuid);
+    Console.WriteLine(item!.Description);
+});
+
+createTodo.Add(createTodoDescriptionArgument);
+createTodo.Add(createTodoPriorityOption);
 
 var typeIds = new Command(
     "type-ids",

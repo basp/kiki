@@ -21,8 +21,4 @@
     <ProjectReference Include="..\Kiki\Kiki.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Common\" />
-  </ItemGroup>
-
 </Project>

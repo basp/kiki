@@ -13,8 +13,8 @@ public class TodoConfiguration : IEntityTypeConfiguration<Todo>
             .HasColumnName("id")
             .HasTypeIdToStringConversion();
 
-        builder.Property(x => x.Title)
-            .HasColumnName("title")
+        builder.Property(x => x.Description)
+            .HasColumnName("description")
             .IsRequired()
             .HasMaxLength(1024);
 
@@ -33,7 +33,7 @@ public class TodoConfiguration : IEntityTypeConfiguration<Todo>
 
         builder.HasKey(x => x.Id);
 
-        builder.HasIndex(x => x.Title);
+        builder.HasIndex(x => x.Description);
         builder.HasIndex(x => x.Priority);
 
         builder.ToTable("todos");

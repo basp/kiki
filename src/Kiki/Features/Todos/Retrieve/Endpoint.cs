@@ -3,6 +3,7 @@
 using Common.Data;
 using FastEndpoints;
 using Microsoft.EntityFrameworkCore;
+using Models;
 
 internal sealed class Endpoint(AppDbContext db) :
     Endpoint<Request>
@@ -27,7 +28,7 @@ internal sealed class Endpoint(AppDbContext db) :
         
         var response = new TodoItem(
             item.Id,
-            item.Title,
+            item.Description,
             item.Completed,
             item.Priority,
             item.CreatedAt,

@@ -15,12 +15,4 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Client\" />
-    <Folder Include="Features\Workspaces\Delete\" />
-    <Folder Include="Features\Workspaces\Retrieve\" />
-    <Folder Include="Features\Workspaces\Update\" />
-  </ItemGroup>
-
 </Project>

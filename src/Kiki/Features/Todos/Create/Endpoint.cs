@@ -3,6 +3,7 @@
 using Common.Data;
 using Domain;
 using FastEndpoints;
+using Models;
 
 internal sealed class Endpoint(AppDbContext db) : 
     Endpoint<Request, TodoItem>
@@ -19,7 +20,7 @@ internal sealed class Endpoint(AppDbContext db) :
     {
         var item = new Todo
         {
-            Title = req.Title,
+            Description = req.Description,
             Priority = req.Priority ?? 0,
             CreatedAt = DateTimeOffset.UtcNow,
         };
@@ -29,7 +30,7 @@ internal sealed class Endpoint(AppDbContext db) :
 
         var response = new TodoItem(
             item.Id,
-            item.Title,
+            item.Description,
             item.Completed,
             item.Priority,
             item.CreatedAt);

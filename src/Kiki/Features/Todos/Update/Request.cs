@@ -7,6 +7,6 @@ using JetBrains.Annotations;
 [UsedImplicitly]
 internal sealed record Request(
     TypeId<Todo> Id,
-    string? Title,
+    string? Description,
     bool? Completed,
     int? Priority);

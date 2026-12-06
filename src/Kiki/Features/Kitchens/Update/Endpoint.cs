@@ -2,6 +2,7 @@
 
 using Common.Data;
 using FastEndpoints;
+using Models;
 
 internal sealed class Endpoint(AppDbContext db) : 
     Endpoint<Request>

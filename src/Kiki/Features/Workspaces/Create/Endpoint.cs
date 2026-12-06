@@ -4,6 +4,7 @@ using Common.Data;
 using Domain;
 using FastEndpoints;
 using JetBrains.Annotations;
+using Models;
 
 internal sealed class Endpoint(AppDbContext db) :
     Endpoint<Request, WorkspaceItem>

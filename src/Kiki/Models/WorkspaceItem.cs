@@ -1,4 +1,4 @@
-﻿namespace Kiki.Features.Workspaces;
+﻿namespace Kiki.Models;
 
 using Common;
 using Domain;

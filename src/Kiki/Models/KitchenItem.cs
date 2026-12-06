@@ -1,9 +1,9 @@
-﻿namespace Kiki.Features.Kitchens;
+﻿namespace Kiki.Models;
 
 using Common;
 using Domain;
 
-internal sealed record KitchenItem(
+public sealed record KitchenItem(
     TypeId<Kitchen> Id,
     string Name,
     DateTimeOffset CreatedAt);

@@ -1,7 +1,7 @@
-﻿namespace Kiki.Common.Data;
+﻿namespace Kiki.Common.Data.Config;
 
-using Domain;
 using EntityFrameworkCore;
+using Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -12,7 +12,7 @@ public class TimeEntryConfiguration : IEntityTypeConfiguration<TimeEntry>
         builder.Property(x => x.Id)
             .HasColumnName("id")
             .HasTypeIdToStringConversion();
-        
+
         builder.Property(x => x.Description)
             .HasColumnName("description")
             .IsRequired();
@@ -20,9 +20,9 @@ public class TimeEntryConfiguration : IEntityTypeConfiguration<TimeEntry>
         builder.Property(x => x.CreatedAt)
             .HasColumnName("created_at")
             .IsRequired();
-        
+
         builder.HasKey(x => x.Id);
-        
+
         builder.ToTable("time_entries");
     }
 }

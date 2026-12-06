@@ -1,5 +1,6 @@
 ﻿namespace Kiki.Common.Data;
 
+using Config;
 using Domain;
 using Microsoft.EntityFrameworkCore;
 

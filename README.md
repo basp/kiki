@@ -46,7 +46,7 @@ Todos with equal priority have no specified secondary ordering.
 
 ```json
 {
-  "id": "03236SQrToA6ihqugPll43",
+  "id": "todo_00000000000000000000000000",
   "title": "walk the dog",
   "completed": false,
   "priority": 0,
@@ -57,16 +57,18 @@ Todos with equal priority have no specified secondary ordering.
 
 | Field | Meaning |
 | --- | --- |
-| `id` | `Kid` identifier, encoded as a 22-character base-62 string (see below) |
+| `id` | Todo `TypeId<Todo>`, encoded as `todo_` plus a 26-character base-32 UUID (see below) |
 | `title` | Todo text |
 | `completed` | Whether the todo is complete |
 | `priority` | Integer priority; defaults to `0` on creation |
 | `createdAt` | UTC creation timestamp |
 | `completedAt` | Nullable UTC completion timestamp |
 
-### `Kid` identifiers
+### TypeId identifiers
 
-Todo IDs use `Kid`, a wrapper around `Guid`. New IDs are created as UUIDv7 and are written in API responses as fixed-width, 22-character base-62 strings; use that form in `/todos/{id}` routes. The database stores the underlying GUID value, not the short string. The JSON converter writes base-62 but reads GUID strings, so JSON read and write formats are not symmetric. See the [Kid documentation](src/Kiki/Common/README.md) for the encoding algorithm, constants, parsing rules, and ordering details.
+`TypeId` is the untyped form of an identifier. Its string representation is a 26-character base-32 UUID, optionally preceded by a prefix and underscore. `TypeId<T>` associates an identifier with a type-specific prefix; by default the prefix is the type name in camel case, so `TypeId<Todo>` uses `todo`. A `TypeId<T>` parser requires that exact prefix. Use the complete string, including the prefix, in `/todos/{id}` routes.
+
+The JSON converter reads and writes TypeIds as these strings. Entity Framework stores the complete string in SQLite, including the prefix, rather than storing the underlying GUID. Untyped `TypeId.New()` and `TypeId.New(prefix)` create UUIDv7 values. However, the current `TypeId.New<T>()` implementation constructs a typed ID with the default GUID instead; `Todo.Id` uses this factory, so its current value is `todo_00000000000000000000000000` and is not unique. Do not rely on todo IDs being generated or unique until that factory behavior changes.
 
 ### Create
 

@@ -16,6 +16,8 @@ public readonly record struct TypeId(string Prefix, Guid Uuid) :
     public static TypeId New() =>
         new(string.Empty, Guid.CreateVersion7());
 
+    public static TypeId<T> New<T>() => new(Guid.CreateVersion7());
+    
     public static TypeId New(string prefix) => 
         TypeId.New(prefix, Guid.CreateVersion7());
 
@@ -32,8 +34,6 @@ public readonly record struct TypeId(string Prefix, Guid Uuid) :
         return new TypeId(prefix, uuid);
     }
 
-    public static TypeId<T> New<T>() => new();
-    
     public int Length =>
         (this.Prefix.Length > 0 
             ? this.Prefix.Length + 1 

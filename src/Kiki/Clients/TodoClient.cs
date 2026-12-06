@@ -4,9 +4,9 @@ using Common;
 using Domain;
 using Models;
 
-public class TodoClient(Uri baseAddress)
+public class TodoClient(Uri baseAddress) : ITodoClient
 {
-    public async Task<IEnumerable<TodoItem>> ListTodosAsync(
+    public async Task<IEnumerable<TodoItem>> ListAllAsync(
         CancellationToken ct = default)
     {
         KikiClient.Http.BaseAddress = baseAddress;
@@ -21,7 +21,15 @@ public class TodoClient(Uri baseAddress)
         return items ?? [];
     }
 
-    public async Task<TodoItem?> CreateTodoAsync(
+    public async Task<IEnumerable<TodoItem>> ListAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var all = 
+            await this.ListAllAsync(cancellationToken);
+        return all.Where(x => !x.Completed);
+    }
+
+    public async Task<TodoItem?> CreateAsync(
         string description,
         int? priority = null,
         CancellationToken ct = default)
@@ -48,7 +56,7 @@ public class TodoClient(Uri baseAddress)
         return item;
     }
 
-    public async Task DeleteTodoAsync(
+    public async Task DeleteAsync(
         TypeId<Todo> id,
         CancellationToken ct = default)
     {

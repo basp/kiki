@@ -1,4 +1,5 @@
 using FastEndpoints;
+using Kiki.Common.AspNetCore;
 using Kiki.Common.Data;
 using Kiki.Common.Json;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 });
 
 builder.Services.AddFastEndpoints();
+builder.Services.AddTypeIdRouting();
 
 var app = builder.Build();
 app.UseFastEndpoints();

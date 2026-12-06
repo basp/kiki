@@ -23,9 +23,10 @@ var listTodos = new Command(
 
 listTodos.SetAction(async (_, ct) =>
 {
-    var client = new KikiClient(DevelopmentBaseAdress);
-    var items = await client.ListTodosAsync(ct);
-    Console.WriteLine(JsonSerializer.Serialize(items, jsonOptions)); 
+    var kiki = new KikiClient(DevelopmentBaseAdress);
+    var items = await kiki.Todos.ListTodosAsync(ct);
+    var json = JsonSerializer.Serialize(items, jsonOptions);
+    Console.WriteLine(json); 
 });
 
 var createTodoDescriptionArgument =
@@ -47,10 +48,11 @@ var createTodo = new Command(
 createTodo.SetAction(async (parseResult, ct) =>
 {
     var description = parseResult.GetValue(createTodoDescriptionArgument)!;
-    var client = new KikiClient(DevelopmentBaseAdress);
-    var item = await client.CreateTodoAsync(description, ct);
-    Console.WriteLine(item!.Id.Uuid);
-    Console.WriteLine(item.Description);
+    var priority = parseResult.GetValue(createTodoPriorityOption);
+    var kiki = new KikiClient(DevelopmentBaseAdress);
+    var item = await kiki.Todos.CreateTodoAsync(description, priority, ct);
+    var json = JsonSerializer.Serialize(item, jsonOptions);
+    Console.WriteLine(json);
 });
 
 createTodo.Add(createTodoDescriptionArgument);
@@ -75,8 +77,8 @@ deleteTodo.Add(deleteTodoIdArgument);
 deleteTodo.SetAction(async (parseResult, ct) =>
 {
     var id = parseResult.GetValue(deleteTodoIdArgument)!;
-    var client = new KikiClient(DevelopmentBaseAdress);
-    await client.DeleteTodoAsync(id, ct);
+    var kiki = new KikiClient(DevelopmentBaseAdress);
+    await kiki.Todos.DeleteTodoAsync(id, ct);
 });
 
 var typeIds = new Command(

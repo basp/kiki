@@ -109,6 +109,17 @@ patch.
 
 Updates that do not change completion state preserve the existing timestamp.
 
+## Time Entries
+### To start the timer
+The timer may be started from:
+* **the present moment in time**, by setting `null` for both the `StartedAt` and `StoppedAt` fields.
+* **a definite moment in the past**, by setting a value for the `StartedAt` field.
+
+### To stop the timer
+There are two ways to stop the timer:
+* by modifying the `endTime` via a `PATCH` request.
+* by adding a break with `endTime` equal to `null` via`POST /time_entries/break` (TENTATIVE).
+
 ### Current boundaries
 
 The API has no authentication or explicit request validation. The model declares a maximum title length of 1,024 characters, but the handlers do not enforce it as request validation. These notes describe the current implementation rather than a promise about future behavior.

@@ -15,6 +15,7 @@ public class TimeEntryConfiguration : IEntityTypeConfiguration<TimeEntry>
 
         builder.Property(x => x.Description)
             .HasColumnName("description")
+            .HasMaxLength(1024)
             .IsRequired();
 
         builder.Property(x => x.CreatedAt)

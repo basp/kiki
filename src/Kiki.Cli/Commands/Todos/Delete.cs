@@ -2,15 +2,16 @@
 
 using System.CommandLine;
 using System.Globalization;
+using Clients;
 using Common;
 using Domain;
 
 public class Delete : Command
 {
-    public Delete() :
+    public Delete(IKikiClient kiki) :
         base("delete", "Delete a todo.")
     {
-        var id = new Argument<TypeId<Todo>>("id")
+        var idArgument = new Argument<TypeId<Todo>>("id")
         {
             Description = "The id of the todo to delete.",
             CustomParser = result =>
@@ -19,6 +20,12 @@ public class Delete : Command
                     CultureInfo.InvariantCulture),
         };
 
-        this.Add(id);
+        this.Add(idArgument);
+        
+        this.SetAction(async (parseResult, ct) =>
+        {
+            var id = parseResult.GetValue(idArgument);
+            await kiki.Todos.DeleteAsync(id, ct);
+        });
     }
 }

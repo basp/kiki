@@ -20,4 +20,7 @@ public interface ITodoClient
     public Task DeleteAsync(
         TypeId<Todo> id,
         CancellationToken cancellationToken = default);
+    
+    public Task DeleteAllAsync(
+        CancellationToken ct = default);
 }

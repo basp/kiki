@@ -68,4 +68,15 @@ public class TodoClient(Uri baseAddress) : ITodoClient
         
         response.EnsureSuccessStatusCode();
     }
+
+    public async Task DeleteAllAsync(CancellationToken ct = default)
+    {
+        KikiClient.Http.BaseAddress = baseAddress;
+
+        var response = await KikiClient.Http.DeleteAsync(
+            "todos", 
+            ct);
+        
+        response.EnsureSuccessStatusCode();
+    }
 }

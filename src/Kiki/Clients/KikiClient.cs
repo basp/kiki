@@ -5,36 +5,45 @@ using Models;
 
 public class KikiClient(Uri BaseAddress)
 {
-    public async Task<IEnumerable<Todo>> ListTodosAsync()
+    private static readonly HttpClient httpClient =
+        new();
+    
+    static KikiClient()
     {
-        using var httpClient = new HttpClient();
+    }
+
+    public async Task<IEnumerable<Todo>> ListTodosAsync(
+        CancellationToken ct = default)
+    {
         httpClient.BaseAddress = BaseAddress;
         
-        var response = await httpClient.GetAsync("todos");
+        var response = await httpClient.GetAsync("todos", ct);
         var items = await response
             .Content
-            .ReadFromJsonAsync<IEnumerable<Todo>>();
+            .ReadFromJsonAsync<IEnumerable<Todo>>(ct);
 
         return items ?? [];
     }
 
     public async Task<TodoItem?> CreateTodoAsync(
         string description,
-        int? priority = 0)
+        CancellationToken ct = default)
     {
-        using var httpClient = new HttpClient();
         httpClient.BaseAddress = BaseAddress;
 
+        var request = new
+        {
+            description, 
+        };
+        
         var response = await httpClient.PostAsJsonAsync(
-            "todos", new
-            {
-                description, 
-                priority,
-            });
+            "todos", 
+            request,
+            ct);
         
         var item = await response
             .Content
-            .ReadFromJsonAsync<TodoItem>();
+            .ReadFromJsonAsync<TodoItem>(ct);
 
         return item;
     }

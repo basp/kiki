@@ -21,7 +21,12 @@ listTodos.SetAction(async (_, ct) =>
 {
     var client = new KikiClient(DevelopmentBaseAdress);
     var items = await client.ListTodosAsync();
-    Console.WriteLine(JsonSerializer.Serialize(items)); 
+    var opts = new JsonSerializerOptions()
+    {
+        WriteIndented = true,
+    };
+    
+    Console.WriteLine(JsonSerializer.Serialize(items, opts)); 
 });
 
 var createTodoDescriptionArgument =
@@ -40,11 +45,11 @@ var createTodo = new Command(
     "create", 
     "Create a new todo.");
 
-createTodo.SetAction(async (parseResult, cs) =>
+createTodo.SetAction(async (parseResult, ct) =>
 {
     var description = parseResult.GetValue(createTodoDescriptionArgument)!;
     var client = new KikiClient(DevelopmentBaseAdress);
-    var item = await client.CreateTodoAsync(description);
+    var item = await client.CreateTodoAsync(description, ct);
     Console.WriteLine(item!.Id.Uuid);
     Console.WriteLine(item!.Description);
 });

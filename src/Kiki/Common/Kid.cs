@@ -73,9 +73,9 @@ public readonly record struct Kid(Guid Value) : IParsable<Kid>
     
     public override string ToString()
     {
-        Span<byte> bytes = stackalloc byte[ByteLength];
         // Write big-endian bytes so the UUIDv7 timestamp remains at the start
         // of the encoded string.
+        Span<byte> bytes = stackalloc byte[ByteLength];
         this.Value.TryWriteBytes(bytes, bigEndian: true, out _);
         var number = BinaryPrimitives.ReadUInt128BigEndian(bytes);
         return string.Create(EncodedLength, number, static (span, num) =>

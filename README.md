@@ -46,7 +46,7 @@ Todos with equal priority have no specified secondary ordering.
 
 ```json
 {
-  "id": "todo_00000000000000000000000000",
+  "id": "todo_01h455vb4pex5vsknk084sn02q",
   "title": "walk the dog",
   "completed": false,
   "priority": 0,
@@ -68,7 +68,7 @@ Todos with equal priority have no specified secondary ordering.
 
 `TypeId` is the untyped form of an identifier. Its string representation is a 26-character base-32 UUID, optionally preceded by a prefix and underscore. `TypeId<T>` associates an identifier with a type-specific prefix; by default the prefix is the type name in camel case, so `TypeId<Todo>` uses `todo`. A `TypeId<T>` parser requires that exact prefix. Use the complete string, including the prefix, in `/todos/{id}` routes.
 
-The JSON converter reads and writes TypeIds as these strings. Entity Framework stores the complete string in SQLite, including the prefix, rather than storing the underlying GUID. Untyped `TypeId.New()` and `TypeId.New(prefix)` create UUIDv7 values. However, the current `TypeId.New<T>()` implementation constructs a typed ID with the default GUID instead; `Todo.Id` uses this factory, so its current value is `todo_00000000000000000000000000` and is not unique. Do not rely on todo IDs being generated or unique until that factory behavior changes.
+The JSON converter reads and writes TypeIds as these strings. Entity Framework stores the complete string in SQLite, including the prefix, rather than storing the underlying GUID. `TypeId.New()`, `TypeId.New(prefix)`, and `TypeId.New<T>()` create UUIDv7 values. `Todo.Id` uses `TypeId.New<Todo>()` to generate its identifier.
 
 ### Create
 

@@ -1,6 +1,4 @@
-﻿using Kiki.TypeId;
-
-namespace Kiki.TypeId;
+﻿namespace Kiki.Common;
 
 public static class TypeIdComparer
 {
@@ -10,7 +8,7 @@ public static class TypeIdComparer
     public static IComparer<TypeId> Timestamp => 
         TypeIdTimestampComparer.Instance;
 
-    public static IComparer<TypeId> Default { get; set; } = Lex;
+    public static IComparer<TypeId> Default { get; set; } = TypeIdComparer.Lex;
 }
 
 internal class TypeIdLexComparer : IComparer<TypeId>

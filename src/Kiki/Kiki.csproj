@@ -18,11 +18,9 @@
 
   <ItemGroup>
     <Folder Include="Client\" />
-    <Folder Include="Common\Data\Migrations\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Kiki.TypeId\Kiki.TypeId.csproj" />
+    <Folder Include="Features\Workspaces\Delete\" />
+    <Folder Include="Features\Workspaces\Retrieve\" />
+    <Folder Include="Features\Workspaces\Update\" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-﻿namespace Kiki.TypeId;
+﻿namespace Kiki.Common;
 
 using System.Buffers;
 using System.Diagnostics;
@@ -139,22 +139,22 @@ public readonly record struct TypeId(string Prefix, Guid Uuid) :
     public static TypeId Parse(
         string s,
         IFormatProvider? provider = null) =>
-        TryParse(s.AsSpan(), provider, out var result) 
+        TypeId.TryParse(s.AsSpan(), provider, out var result) 
             ? result 
-            : ThrowTypeIdFormatException(s);
+            : TypeId.ThrowTypeIdFormatException(s);
 
     public static bool TryParse(
         [NotNullWhen(true)] string? s,
         IFormatProvider? provider,
         out TypeId result) =>
-        TryParse(s.AsSpan(), provider, out result);
+        TypeId.TryParse(s.AsSpan(), provider, out result);
 
     public static TypeId Parse(
         ReadOnlySpan<char> s, 
         IFormatProvider? provider = null) =>
-        TryParse(s, provider, out var result) 
+        TypeId.TryParse(s, provider, out var result) 
             ? result 
-            : ThrowTypeIdFormatException(s.ToString());
+            : TypeId.ThrowTypeIdFormatException(s.ToString());
 
     public static bool TryParse(
         ReadOnlySpan<char> s, 
@@ -219,9 +219,9 @@ public readonly record struct TypeId(string Prefix, Guid Uuid) :
     public static TypeId Parse(
         ReadOnlySpan<byte> utf8Text, 
         IFormatProvider? provider = null) =>
-        TryParse(utf8Text, provider, out var result)
+        TypeId.TryParse(utf8Text, provider, out var result)
             ? result
-            : ThrowTypeIdFormatException(utf8Text.ToString());
+            : TypeId.ThrowTypeIdFormatException(utf8Text.ToString());
 
     public static bool TryParse(
         ReadOnlySpan<byte> utf8Text, 
@@ -238,16 +238,20 @@ public readonly record struct TypeId(string Prefix, Guid Uuid) :
 
         Span<char> charBuffer = stackalloc char[charCount];
         Encoding.UTF8.GetChars(utf8Text, charBuffer);
-        return TryParse(charBuffer, provider, out result);
+        return TypeId.TryParse(charBuffer, provider, out result);
     }
     
     # endregion
+    
+    public static TypeId<T> Parse<T>(
+        string s,
+        IFormatProvider? provider = null) => TypeId<T>.Parse(s, provider);
     
     public static bool TryParse(
         ReadOnlySpan<byte> utf8Text, 
         out TypeId result) =>
         // ReSharper disable once InvocationIsCultureSensitive
-        TryParse(utf8Text, null, out result);
+        TypeId.TryParse(utf8Text, null, out result);
     
     private static TypeId ThrowTypeIdFormatException(string s) =>
         throw new FormatException($"Invalid TypeId format: '{s}'");
@@ -280,7 +284,7 @@ public readonly record struct TypeId(string Prefix, Guid Uuid) :
                 return false;
             }
             
-            return !prefix.ContainsAnyExcept(Alphabet);
+            return !prefix.ContainsAnyExcept(Parser.Alphabet);
         }
     }
 }

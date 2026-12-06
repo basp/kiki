@@ -1,4 +1,4 @@
-﻿namespace Kiki.TypeId.Json;
+﻿namespace Kiki.Common.Json;
 
 using System.Runtime.CompilerServices;
 using System.Text.Json;
@@ -38,7 +38,7 @@ public class TypeIdJsonConverter : JsonConverterFactory
             ref Utf8JsonReader reader, 
             Type typeToConvert, 
             JsonSerializerOptions options) =>
-            ReadTypeId(ref reader);
+            InternalTypeIdJsonConverter.ReadTypeId(ref reader);
 
         public override void Write(
             Utf8JsonWriter writer, 
@@ -54,7 +54,7 @@ public class TypeIdJsonConverter : JsonConverterFactory
             ref Utf8JsonReader reader, 
             Type typeToConvert, 
             JsonSerializerOptions options) =>
-            ReadTypeId(ref reader);
+            InternalTypeIdJsonConverter.ReadTypeId(ref reader);
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer, 

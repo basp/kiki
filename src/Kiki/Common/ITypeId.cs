@@ -1,4 +1,4 @@
-﻿namespace Kiki.TypeId;
+﻿namespace Kiki.Common;
 
 public interface ITypeId
 {

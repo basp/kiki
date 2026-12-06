@@ -1,14 +1,14 @@
-﻿namespace Kiki.TypeId.EntityFrameworkCore.Converters;
+﻿namespace Kiki.Common.EntityFrameworkCore.Converters;
 
 using System.Data;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 public class TypeIdToStringConverter<T>() :
-    ValueConverter<TypeId<T>, byte[]>(
+    ValueConverter<TypeId<T>, string>(
         convertToProviderExpression: x => 
-            x.Uuid.ToByteArray(bigEndian: true),
+            x.ToString(),
         convertFromProviderExpression: x => 
-            new TypeId<T>(new Guid(x, bigEndian: true)),
+            TypeId.Parse<T>(x),
         new RelationalConverterMappingHints(
             size: TypeId.MaxLength, 
             dbType: DbType.AnsiString));

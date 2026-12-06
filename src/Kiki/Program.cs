@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using FastEndpoints;
 using Kiki.Common;
 using Kiki.Common.Data;
+using Kiki.Common.Json;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,6 +24,9 @@ builder.Services.AddDbContext<AppDbContext>(ef =>
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
     options.UseKids();
+    options.SerializerOptions
+            .Converters
+            .Add(new TypeIdJsonConverter());
     options.SerializerOptions.PropertyNamingPolicy =
         JsonNamingPolicy.SnakeCaseLower;
     options.SerializerOptions.DefaultIgnoreCondition =

@@ -1,9 +1,9 @@
 ﻿namespace Kiki.Common.Data;
 
 using Domain;
+using EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using TypeId.EntityFrameworkCore;
 
 public class WorkspaceConfiguration :
     IEntityTypeConfiguration<Workspace>
@@ -12,7 +12,7 @@ public class WorkspaceConfiguration :
     {
         builder.Property(x => x.Id)
             .HasColumnName("id")
-            .HasTypeIdToStringConversions();
+            .HasTypeIdToStringConversion();
 
         builder.Property(x => x.Name)
             .HasColumnName("name")

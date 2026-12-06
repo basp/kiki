@@ -1,4 +1,4 @@
-﻿namespace Kiki.TypeId;
+﻿namespace Kiki.Common;
 
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -125,22 +125,22 @@ public readonly struct TypeId<T>(Guid uuid) :
     public static TypeId<T> Parse(
         string s, 
         IFormatProvider? provider) =>
-        TryParse(s.AsSpan(), provider, out var result)
+        TypeId<T>.TryParse(s.AsSpan(), provider, out var result)
             ? result
-            : ThrowTypeIdFormatException(s);
+            : TypeId<T>.ThrowTypeIdFormatException(s);
 
     public static bool TryParse(
         [NotNullWhen(true)] string? s, 
         IFormatProvider? provider, 
         out TypeId<T> result) =>
-        TryParse(s.AsSpan(), provider, out result);
+        TypeId<T>.TryParse(s.AsSpan(), provider, out result);
 
     public static TypeId<T> Parse(
         ReadOnlySpan<char> s, 
-        IFormatProvider? provider) =>
-        TryParse(s, provider, out var result)
+        IFormatProvider? provider = null) =>
+        TypeId<T>.TryParse(s, provider, out var result)
             ? result
-            : ThrowTypeIdFormatException(s.ToString());
+            : TypeId<T>.ThrowTypeIdFormatException(s.ToString());
 
     public static bool TryParse(
         ReadOnlySpan<char> s, 
@@ -184,9 +184,9 @@ public readonly struct TypeId<T>(Guid uuid) :
     public static TypeId<T> Parse(
         ReadOnlySpan<byte> utf8Text, 
         IFormatProvider? provider) =>
-        TryParse(utf8Text, provider, out var result) 
+        TypeId<T>.TryParse(utf8Text, provider, out var result) 
             ? result 
-            : ThrowTypeIdFormatException(utf8Text.ToString());
+            : TypeId<T>.ThrowTypeIdFormatException(utf8Text.ToString());
 
     public static bool TryParse(
         ReadOnlySpan<byte> utf8Text, 
@@ -208,7 +208,7 @@ public readonly struct TypeId<T>(Guid uuid) :
             return false;
         }
 
-        return TryParse(buffer, provider, out result);
+        return TypeId<T>.TryParse(buffer, provider, out result);
     }
     
     #endregion

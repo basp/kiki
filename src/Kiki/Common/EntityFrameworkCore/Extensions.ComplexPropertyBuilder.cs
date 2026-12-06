@@ -1,9 +1,9 @@
-﻿namespace Kiki.TypeId.EntityFrameworkCore;
+﻿namespace Kiki.Common.EntityFrameworkCore;
 
 using Converters;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-public static partial class TypeIdExtensions
+public static partial class Extensions
 {
     public static ComplexTypePropertyBuilder<TypeId<T>> HasTypeIdToBytesConversion<T>(
         this ComplexTypePropertyBuilder<TypeId<T>> builder) =>

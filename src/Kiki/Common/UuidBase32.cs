@@ -1,4 +1,4 @@
-﻿namespace Kiki.TypeId;
+﻿namespace Kiki.Common;
 
 using System.Buffers;
 using System.Diagnostics;
@@ -21,7 +21,7 @@ internal class UuidBase32
         Span<byte> bytes = stackalloc byte[Constants.DecodedLength];
         var success = uuid.TryWriteBytes(bytes, bigEndian: true, out _);
         Debug.Assert(success);
-        return EncodeImpl(bytes, output, Constants.Alphabet);
+        return UuidBase32.EncodeImpl(bytes, output, Constants.Alphabet);
     }
 
     private static int EncodeImpl<TChar>(
@@ -122,7 +122,7 @@ internal class UuidBase32
     private static class Constants
     {
         public const string Alphabet = "0123456789abcdefghjkmnpqrstvwxyz";
-        public static readonly SearchValues<char> AlphabetValues = SearchValues.Create(Alphabet);
+        public static readonly SearchValues<char> AlphabetValues = SearchValues.Create(Constants.Alphabet);
         public const int DecodedLength = 16;
         public const int EncodedLength = 26;
 

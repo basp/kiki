@@ -1,4 +1,4 @@
-﻿namespace Kiki.TypeId.EntityFrameworkCore.Converters;
+﻿namespace Kiki.Common.EntityFrameworkCore.Converters;
 
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 

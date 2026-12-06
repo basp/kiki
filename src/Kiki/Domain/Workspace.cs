@@ -1,6 +1,6 @@
 ﻿namespace Kiki.Domain;
 
-using TypeId;
+using Common;
 
 public class Workspace
 {

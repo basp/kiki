@@ -1,4 +1,4 @@
-﻿namespace Kiki.TypeId.Json;
+﻿namespace Kiki.Common.Json;
 
 using System.Text.Json;
 using System.Text.Json.Serialization;

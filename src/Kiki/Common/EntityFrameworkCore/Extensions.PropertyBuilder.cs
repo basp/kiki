@@ -1,23 +1,23 @@
-﻿namespace Kiki.TypeId.EntityFrameworkCore;
+﻿namespace Kiki.Common.EntityFrameworkCore;
 
 using Converters;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-public static partial class TypeIdExtensions
+public static partial class Extensions
 {
-    public static PropertyBuilder<TypeId<T>> HasTypeIdToBytesConversions<T>(
+    public static PropertyBuilder<TypeId<T>> HasTypeIdToBytesConversion<T>(
         this PropertyBuilder<TypeId<T>> builder) =>
         builder.HasConversion(new TypeIdToBytesConverter<T>());
     
-    public static PropertyBuilder<TypeId<T>?> HasTypeIdToBytesConversions<T>(
+    public static PropertyBuilder<TypeId<T>?> HasTypeIdToBytesConversion<T>(
         this PropertyBuilder<TypeId<T>?> builder) =>
         builder.HasConversion(new TypeIdToBytesConverter<T>());
     
-    public static PropertyBuilder<TypeId<T>> HasTypeIdToStringConversions<T>(
+    public static PropertyBuilder<TypeId<T>> HasTypeIdToStringConversion<T>(
         this PropertyBuilder<TypeId<T>> builder) =>
         builder.HasConversion(new TypeIdToStringConverter<T>());
 
-    public static PropertyBuilder<TypeId<T>?> HasTypeIdToStringConversions<T>(
+    public static PropertyBuilder<TypeId<T>?> HasTypeIdToStringConversion<T>(
         this PropertyBuilder<TypeId<T>?> builder) =>
         builder.HasConversion(new TypeIdToStringConverter<T>());
 
@@ -25,7 +25,7 @@ public static partial class TypeIdExtensions
         this PropertyBuilder<TypeId> builder) =>
         builder.HasConversion(new TypeIdToStringConverter());
     
-    public static PropertyBuilder<TypeId?> HasTypeIdConversions<T>(
+    public static PropertyBuilder<TypeId?> HasTypeIdConversion(
         this PropertyBuilder<TypeId?> builder) =>
         builder.HasConversion(new TypeIdToStringConverter());
 }

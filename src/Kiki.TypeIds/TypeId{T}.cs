@@ -2,7 +2,6 @@
 
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
@@ -259,21 +258,6 @@ public readonly struct TypeId<T>(Guid uuid) :
     
     public static bool operator >=(TypeId<T> left, TypeId<T> right) =>
         left.CompareTo(right) >= 0;
-
-    public static bool TryParse(
-        string s, 
-        out TypeId<T> result) =>
-        TryParse(s, CultureInfo.InvariantCulture, out result);
-    
-    public static bool TryParse(
-        ReadOnlySpan<char> s, 
-        out TypeId<T> result) =>
-        TryParse(s, CultureInfo.InvariantCulture, out result);
-    
-    public static bool TryParse(
-        ReadOnlySpan<byte> utf8test, 
-        out TypeId<T> result) =>
-        TryParse(utf8test, CultureInfo.InvariantCulture, out result);
     
     private static string GetPrefix() =>
         JsonNamingPolicy

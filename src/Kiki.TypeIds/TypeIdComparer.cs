@@ -3,7 +3,9 @@
 internal static class TypeIdComparer
 {
     public static IComparer<TypeId> Lex => LexComparer.Instance;
+    
     public static IComparer<TypeId> Timestamp => TimestampComparer.Instance;
+    
     public static IComparer<TypeId> Default { get; set; } = Lex;
 }
 

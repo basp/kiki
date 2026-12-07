@@ -15,6 +15,8 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     IComparable<TypeId>,
     IComparable
 {
+    #region Factory methods
+    
     public static TypeId<T> New<T>() => new(Guid.CreateVersion7());
     
     public static TypeId<T> Parse<T>(string s) =>
@@ -38,6 +40,17 @@ public readonly struct TypeId(string prefix, Guid uuid) :
         ReadOnlySpan<byte> utf8text,
         out TypeId<T> result) =>
         TypeId<T>.TryParse(utf8text, CultureInfo.InvariantCulture, out result);
+     
+    public static bool TryParse(string? s, out TypeId result) =>
+        TryParse(s.AsSpan(), CultureInfo.InvariantCulture, out result);
+
+    public static bool TryParse(ReadOnlySpan<char> s, out TypeId result) =>
+        TryParse(s, CultureInfo.InvariantCulture, out result);
+    
+    public static bool TryParse(ReadOnlySpan<byte> s, out TypeId result) =>
+        TryParse(s, CultureInfo.InvariantCulture, out result);
+   
+    #endregion
     
     #region ITypeId
 
@@ -257,20 +270,8 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     
     #endregion
     
-    public static bool TryParse(string? s, out TypeId result) =>
-        TryParse(s.AsSpan(), CultureInfo.InvariantCulture, out result);
-
-    public static bool TryParse(ReadOnlySpan<char> s, out TypeId result) =>
-        TryParse(s, CultureInfo.InvariantCulture, out result);
+    #region Operators
     
-    public static bool TryParse(ReadOnlySpan<byte> s, out TypeId result) =>
-        TryParse(s, CultureInfo.InvariantCulture, out result);
-    
-    public override bool Equals([NotNullWhen(true)] object? obj) =>
-        obj is TypeId other && this.Equals(other);
-
-    public override int GetHashCode() => HashCode.Combine(prefix, uuid);
-
     public static bool operator ==(in TypeId left, in TypeId right) =>
         left.Equals(right);
     
@@ -288,6 +289,13 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     
     public static bool operator >=(in TypeId left, in TypeId right) =>
         left.CompareTo(right) >= 0;
+    
+    #endregion
+    
+    public override bool Equals([NotNullWhen(true)] object? obj) =>
+        obj is TypeId other && this.Equals(other);
+
+    public override int GetHashCode() => HashCode.Combine(prefix, uuid);
     
     private static TypeId ThrowTypeIdFormatException(string s) =>
         throw new FormatException($"Invalid TypeId format: '{s}'");

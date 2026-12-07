@@ -15,6 +15,30 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     IComparable<TypeId>,
     IComparable
 {
+    public static TypeId<T> New<T>() => new(Guid.CreateVersion7());
+    
+    public static TypeId<T> Parse<T>(string s) =>
+        TypeId<T>.Parse(s, CultureInfo.InvariantCulture);
+    
+    public static bool TryParse<T>(string s, out TypeId<T> result) =>
+        TypeId<T>.TryParse(s, CultureInfo.InvariantCulture, out result);
+    
+    public static TypeId<T> Parse<T>(ReadOnlySpan<char> s) =>
+        TypeId<T>.Parse(s, CultureInfo.InvariantCulture);
+    
+    public static bool TryParse<T>(
+        ReadOnlySpan<char> s, 
+        out TypeId<T> result) =>
+        TypeId<T>.TryParse(s, CultureInfo.InvariantCulture, out result);
+
+    public static TypeId<T> Parse<T>(ReadOnlySpan<byte> utf8text) =>
+        TypeId<T>.Parse(utf8text, CultureInfo.InvariantCulture);
+    
+    public static bool TryParse<T>(
+        ReadOnlySpan<byte> utf8text,
+        out TypeId<T> result) =>
+        TypeId<T>.TryParse(utf8text, CultureInfo.InvariantCulture, out result);
+    
     #region ITypeId
 
     public string Prefix => prefix ?? string.Empty;

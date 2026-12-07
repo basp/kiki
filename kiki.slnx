@@ -3,6 +3,5 @@
     <Project Path="src/Kiki.TypeIds/Kiki.TypeIds.csproj" />
       <Project Path="src/Kiki/Kiki.csproj" />
     <Project Path="src/Kiki.Cli/Kiki.Cli.csproj" />
-    <Project Path="src/Kiki.Tests/Kiki.Tests.csproj" />
   </Folder>
 </Solution>

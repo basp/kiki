@@ -1,6 +1,7 @@
-﻿namespace Kiki.Common.AspNetCore;
+﻿namespace Kiki.TypedIds.AspNetCore;
 
 using System.Globalization;
+using TypedIds;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 

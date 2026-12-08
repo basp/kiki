@@ -230,10 +230,7 @@ public readonly struct TypeId<T>(Guid uuid) :
     #endregion
     
     public override bool Equals([NotNullWhen(true)] object? obj) =>
-        (obj is TypeId<T> typed && this.Equals(typed)) ||
-        (obj is TypeId untyped && 
-         Prefix.Equals(untyped.Prefix) && 
-         this.Uuid.Equals(untyped.Uuid));
+        obj is TypeId<T> typed && this.Equals(typed);
 
     public override int GetHashCode() =>
         HashCode.Combine(Prefix, this.Uuid);

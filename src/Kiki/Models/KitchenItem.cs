@@ -1,7 +1,7 @@
 ﻿namespace Kiki.Models;
 
-using Common;
 using Domain;
+using TypedIds;
 
 public sealed record KitchenItem(
     TypeId<Kitchen> Id,

@@ -64,11 +64,12 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     
     public int CopyTo(Span<char> buffer)
     {
-        var prefixLength = prefix.Length;
+        var normalizedPrefix = this.Prefix;
+        var prefixLength = normalizedPrefix.Length;
         var written = 0;
         if (prefixLength > 0)
         {
-            prefix.CopyTo(buffer);
+            normalizedPrefix.CopyTo(buffer);
             buffer[prefixLength] = '_';
             written += prefixLength + 1;
         }
@@ -89,12 +90,13 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     
     public override string ToString()
     {
-        var prefixLength = prefix.Length;
+        var normalizedPrefix = this.Prefix;
+        var prefixLength = normalizedPrefix.Length;
         var written = 0;
         Span<char> chars = stackalloc char[this.Length];
         if (prefixLength > 0)
         {
-            prefix.CopyTo(chars);
+            normalizedPrefix.CopyTo(chars);
             chars[prefixLength] = '_';
             written += prefixLength + 1;
         }
@@ -109,7 +111,7 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     #region IEquatable<TypeId>
 
     public bool Equals(TypeId other) =>
-        prefix == other.Prefix && uuid == other.Uuid;
+        this.Prefix == other.Prefix && uuid == other.Uuid;
 
     #endregion
 
@@ -295,7 +297,7 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     public override bool Equals([NotNullWhen(true)] object? obj) =>
         obj is TypeId other && this.Equals(other);
 
-    public override int GetHashCode() => HashCode.Combine(prefix, uuid);
+    public override int GetHashCode() => HashCode.Combine(this.Prefix, uuid);
     
     private static TypeId ThrowTypeIdFormatException(string s) =>
         throw new FormatException($"Invalid TypeId format: '{s}'");
@@ -303,7 +305,7 @@ public readonly struct TypeId(string prefix, Guid uuid) :
     private static class Parser
     {
         private static readonly SearchValues<char> Alphabet =
-            SearchValues.Create("_abcdefghijklmnoqrstuvwxyz");
+            SearchValues.Create("_abcdefghijklmnopqrstuvwxyz0123456789");
 
         public static bool IsValidPrefix(ReadOnlySpan<char> s)
         {

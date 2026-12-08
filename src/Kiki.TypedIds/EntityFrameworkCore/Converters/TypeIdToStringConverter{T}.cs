@@ -1,6 +1,7 @@
-﻿namespace Kiki.Common.EntityFrameworkCore.Converters;
+﻿namespace Kiki.TypedIds.EntityFrameworkCore.Converters;
 
 using System.Data;
+using TypedIds;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 public class TypeIdToStringConverter<T>() :
@@ -10,5 +11,5 @@ public class TypeIdToStringConverter<T>() :
         convertFromProviderExpression: x => 
             TypeId.Parse<T>(x),
         new RelationalConverterMappingHints(
-            size: TypeId.MaxLength, 
+            size: TypeIdConstants.MaxLength, 
             dbType: DbType.AnsiString));

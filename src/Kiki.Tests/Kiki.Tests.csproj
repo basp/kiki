@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Kiki.TypeIds\Kiki.TypeIds.csproj" />
+    <ProjectReference Include="..\Kiki.TypedIds\Kiki.TypedIds.csproj" />
   </ItemGroup>
 
 </Project>

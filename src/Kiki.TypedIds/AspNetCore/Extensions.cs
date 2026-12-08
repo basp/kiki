@@ -1,4 +1,4 @@
-﻿namespace Kiki.Common.AspNetCore;
+﻿namespace Kiki.TypedIds.AspNetCore;
 
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;

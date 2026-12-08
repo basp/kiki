@@ -1,6 +1,6 @@
 ﻿namespace Kiki.Domain;
 
-using Common;
+using TypedIds;
 
 public class TimeEntry
 {

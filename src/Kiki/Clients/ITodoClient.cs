@@ -1,8 +1,8 @@
 ﻿namespace Kiki.Clients;
 
-using Common;
 using Domain;
 using Models;
+using TypedIds;
 
 public interface ITodoClient
 {

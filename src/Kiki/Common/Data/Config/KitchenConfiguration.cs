@@ -1,6 +1,6 @@
 ﻿namespace Kiki.Common.Data.Config;
 
-using EntityFrameworkCore;
+using TypedIds.EntityFrameworkCore;
 using Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

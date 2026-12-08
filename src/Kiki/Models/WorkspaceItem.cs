@@ -1,7 +1,7 @@
 ﻿namespace Kiki.Models;
 
-using Common;
 using Domain;
+using TypedIds;
 
 public readonly record struct WorkspaceItem(
     TypeId<Workspace> Id,

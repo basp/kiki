@@ -1,9 +1,9 @@
 ﻿namespace Kiki.Common.Data.Config;
 
-using EntityFrameworkCore;
 using Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using TypedIds.EntityFrameworkCore;
 
 public class TimeEntryConfiguration : IEntityTypeConfiguration<TimeEntry>
 {

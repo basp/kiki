@@ -1,7 +1,7 @@
 ﻿namespace Kiki.Models;
 
-using Common;
 using Domain;
+using TypedIds;
 
 public sealed record TimeEntryItem(
     TypeId<TimeEntry> Id,

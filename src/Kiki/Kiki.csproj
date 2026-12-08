@@ -15,4 +15,8 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kiki.TypedIds\Kiki.TypedIds.csproj" />
+  </ItemGroup>
 </Project>

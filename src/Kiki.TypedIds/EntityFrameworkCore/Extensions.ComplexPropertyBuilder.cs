@@ -1,5 +1,6 @@
-﻿namespace Kiki.Common.EntityFrameworkCore;
+﻿namespace Kiki.TypedIds.EntityFrameworkCore;
 
+using TypedIds;
 using Converters;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

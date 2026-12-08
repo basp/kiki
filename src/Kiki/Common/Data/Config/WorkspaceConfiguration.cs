@@ -1,9 +1,9 @@
 ﻿namespace Kiki.Common.Data;
 
 using Domain;
-using EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using TypedIds.EntityFrameworkCore;
 
 public class WorkspaceConfiguration :
     IEntityTypeConfiguration<Workspace>

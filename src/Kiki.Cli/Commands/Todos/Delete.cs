@@ -1,10 +1,9 @@
 ﻿namespace Kiki.Cli.Commands.Todos;
 
 using System.CommandLine;
-using System.Globalization;
 using Clients;
-using Common;
 using Domain;
+using TypedIds;
 
 public class Delete : Command
 {
@@ -14,10 +13,8 @@ public class Delete : Command
         var idArgument = new Argument<TypeId<Todo>>("id")
         {
             Description = "The id of the todo to delete.",
-            CustomParser = result =>
-                TypeId.Parse<Todo>(
-                    result.Tokens[0].Value,
-                    CultureInfo.InvariantCulture),
+            CustomParser = result => 
+                TypeId.Parse<Todo>(result.Tokens[0].Value),
         };
 
         this.Add(idArgument);

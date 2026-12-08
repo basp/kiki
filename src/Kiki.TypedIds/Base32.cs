@@ -1,4 +1,4 @@
-﻿namespace Kiki.Common;
+﻿namespace Kiki.TypedIds;
 
 using System.Buffers;
 using System.Diagnostics;
@@ -7,7 +7,7 @@ using System.Text;
 
 // UUID Base32 encoding as defined in https://github.com/jetify-com/typeid/tree/main/spec#base32-encoding
 // Copied from https://github.com/firenero/TypeId/blob/main/src/FastIDs.TypeId/TypeId.Core/Base32.cs
-internal class UuidBase32
+internal static class Base32
 {
     public static int Encode(Guid uuid, Span<char> output)
     {
@@ -21,7 +21,7 @@ internal class UuidBase32
         Span<byte> bytes = stackalloc byte[Constants.DecodedLength];
         var success = uuid.TryWriteBytes(bytes, bigEndian: true, out _);
         Debug.Assert(success);
-        return UuidBase32.EncodeImpl(bytes, output, Constants.Alphabet);
+        return EncodeImpl(bytes, output, Constants.Alphabet);
     }
 
     private static int EncodeImpl<TChar>(
@@ -66,6 +66,7 @@ internal class UuidBase32
         if (
             input.Length != Constants.EncodedLength
             || input.ContainsAnyExcept(Constants.AlphabetValues)
+            || input[0] > '7'
         )
         {
             // Invalid length or invalid characters
@@ -119,10 +120,10 @@ internal class UuidBase32
         return true;
     }
 
-    private static class Constants
+    static class Constants
     {
         public const string Alphabet = "0123456789abcdefghjkmnpqrstvwxyz";
-        public static readonly SearchValues<char> AlphabetValues = SearchValues.Create(Constants.Alphabet);
+        public static readonly SearchValues<char> AlphabetValues = SearchValues.Create(Alphabet);
         public const int DecodedLength = 16;
         public const int EncodedLength = 26;
 

@@ -1,7 +1,7 @@
 using FastEndpoints;
-using Kiki.Common.AspNetCore;
 using Kiki.Common.Data;
 using Kiki.Common.Json;
+using Kiki.TypedIds.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -18,5 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Kiki.TypedIds\Kiki.TypedIds.csproj" />
+    <ProjectReference Include="..\Kiki.TypedIds.AspNetCore\Kiki.TypedIds.AspNetCore.csproj" />
+    <ProjectReference Include="..\Kiki.TypedIds.EntityFrameworkCore\Kiki.TypedIds.EntityFrameworkCore.csproj" />
   </ItemGroup>
 </Project>

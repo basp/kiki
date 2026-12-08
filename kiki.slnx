@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Kiki/Kiki.csproj" />
+    <Project Path="src/Kiki.Cli/Kiki.Cli.csproj" />
     <Project Path="src/Kiki.Tests/Kiki.Tests.csproj" />
     <Project Path="src/Kiki.TypedIds/Kiki.TypedIds.csproj" />
-      <Project Path="src/Kiki/Kiki.csproj" />
-    <Project Path="src/Kiki.Cli/Kiki.Cli.csproj" />
+    <Project Path="src/Kiki.TypedIds.AspNetCore/Kiki.TypedIds.AspNetCore.csproj" />
+    <Project Path="src/Kiki.TypedIds.EntityFrameworkCore/Kiki.TypedIds.EntityFrameworkCore.csproj" />
   </Folder>
 </Solution>
